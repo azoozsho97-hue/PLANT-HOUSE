@@ -9,12 +9,10 @@
   <meta name="apple-mobile-web-app-title" content="بيت نبات" />
   <title>بيت نبات | PLANT HOUSE</title>
 
-  <!-- Google Fonts: Cairo -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet" />
 
-  <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
     tailwind.config = {
@@ -96,7 +94,7 @@
   <!-- الهيدر العلوي -->
   <header class="sticky top-0 z-30 bg-forest-900 text-white px-5 py-4 rounded-b-3xl shadow-md">
     <div class="flex items-center justify-between">
-      <div onclick="handleLogoTap()" class="flex items-center gap-3 cursor-pointer select-none" title="بيت نبات">
+      <div id="brand-logo-trigger" class="flex items-center gap-3 cursor-pointer select-none" title="بيت نبات">
         <div class="w-11 h-11 rounded-2xl bg-forest-700 flex items-center justify-center text-2xl shadow-inner border border-forest-600">
           🌿
         </div>
@@ -106,7 +104,7 @@
         </div>
       </div>
 
-      <button type="button" onclick="openCartModal()" class="relative bg-forest-800 hover:bg-forest-700 transition px-3.5 py-2 rounded-2xl flex items-center gap-2 border border-forest-700">
+      <button type="button" id="open-cart-btn" class="relative bg-forest-800 hover:bg-forest-700 transition px-3.5 py-2 rounded-2xl flex items-center gap-2 border border-forest-700">
         <span class="text-lg">🛒</span>
         <span class="text-xs font-bold">السلة</span>
         <span id="cart-badge" class="bg-terracotta-500 text-white text-[11px] font-extrabold w-5 h-5 rounded-full flex items-center justify-center">0</span>
@@ -131,7 +129,6 @@
       <div class="absolute -left-4 -bottom-4 text-7xl opacity-15 select-none">🌴</div>
     </div>
 
-    <!-- أزرار التقاط الصورة أو السحب من الاستوديو -->
     <div class="bg-white p-4 rounded-3xl border border-sand-200 shadow-sm mb-5">
       <p class="text-sm font-bold text-forest-900 mb-3 text-center">ارفع صورة النبات الاستوائي للفحص</p>
 
@@ -139,34 +136,32 @@
         <label class="cursor-pointer bg-forest-900 hover:bg-forest-800 active:scale-95 transition text-white rounded-2xl p-3.5 flex flex-col items-center justify-center gap-1.5 shadow-sm">
           <span class="text-2xl">📷</span>
           <span class="text-xs font-bold">الكاميرا مباشرة</span>
-          <input type="file" accept="image/*" capture="environment" class="hidden" onchange="handleImageUpload(event, 'tropical')" />
+          <input type="file" accept="image/*" capture="environment" class="hidden" data-section="tropical" />
         </label>
 
         <label class="cursor-pointer bg-forest-50 hover:bg-forest-100 active:scale-95 transition text-forest-900 border border-forest-600/30 rounded-2xl p-3.5 flex flex-col items-center justify-center gap-1.5">
           <span class="text-2xl">🖼️</span>
           <span class="text-xs font-bold">من الاستوديو</span>
-          <input type="file" accept="image/*" class="hidden" onchange="handleImageUpload(event, 'tropical')" />
+          <input type="file" accept="image/*" class="hidden" data-section="tropical" />
         </label>
       </div>
 
-      <!-- حالات تجريبية سريعة -->
       <div class="pt-2 border-t border-sand-100">
         <p class="text-[11px] text-gray-500 font-semibold mb-2">أو جرّب تشخيصاً سريعاً لحالة شائعة:</p>
         <div class="flex gap-2 overflow-x-auto no-scrollbar pb-1">
-          <button type="button" onclick="runSampleDiagnosis('tropical', 'yellow_leaves')" class="shrink-0 bg-sand-100 hover:bg-forest-100 text-forest-900 text-[11px] font-bold px-3 py-1.5 rounded-xl transition">
+          <button type="button" data-sample="yellow_leaves" data-section="tropical" class="sample-diag-btn shrink-0 bg-sand-100 hover:bg-forest-100 text-forest-900 text-[11px] font-bold px-3 py-1.5 rounded-xl transition">
             🍂 اصفرار أوراق البوتس
           </button>
-          <button type="button" onclick="runSampleDiagnosis('tropical', 'brown_tips')" class="shrink-0 bg-sand-100 hover:bg-forest-100 text-forest-900 text-[11px] font-bold px-3 py-1.5 rounded-xl transition">
+          <button type="button" data-sample="brown_tips" data-section="tropical" class="sample-diag-btn shrink-0 bg-sand-100 hover:bg-forest-100 text-forest-900 text-[11px] font-bold px-3 py-1.5 rounded-xl transition">
             🔥 احتراق أطراف المونستيرا
           </button>
-          <button type="button" onclick="runSampleDiagnosis('tropical', 'spider_mites')" class="shrink-0 bg-sand-100 hover:bg-forest-100 text-forest-900 text-[11px] font-bold px-3 py-1.5 rounded-xl transition">
+          <button type="button" data-sample="spider_mites" data-section="tropical" class="sample-diag-btn shrink-0 bg-sand-100 hover:bg-forest-100 text-forest-900 text-[11px] font-bold px-3 py-1.5 rounded-xl transition">
             🕷️ خيوط وعنكبوت أحمر
           </button>
         </div>
       </div>
     </div>
 
-    <!-- معاينة الصورة ونتيجة الذكاء الاصطناعي -->
     <div id="result-box-tropical" class="hidden bg-white p-4 rounded-3xl border border-forest-600/30 shadow-md mb-5">
       <div class="relative mb-3">
         <img id="preview-img-tropical" src="" alt="صورة النبات" class="w-full h-52 object-cover rounded-2xl border border-sand-200" />
@@ -201,7 +196,6 @@
       <div class="absolute -left-4 -bottom-4 text-7xl opacity-20 select-none">🌵</div>
     </div>
 
-    <!-- أزرار التقاط الصورة أو السحب من الاستوديو -->
     <div class="bg-white p-4 rounded-3xl border border-sand-200 shadow-sm mb-5">
       <p class="text-sm font-bold text-forest-900 mb-3 text-center">ارفع صورة الصبار أو العصارية للفحص</p>
 
@@ -209,34 +203,32 @@
         <label class="cursor-pointer bg-terracotta-500 hover:bg-terracotta-600 active:scale-95 transition text-white rounded-2xl p-3.5 flex flex-col items-center justify-center gap-1.5 shadow-sm">
           <span class="text-2xl">📷</span>
           <span class="text-xs font-bold">الكاميرا مباشرة</span>
-          <input type="file" accept="image/*" capture="environment" class="hidden" onchange="handleImageUpload(event, 'succulents')" />
+          <input type="file" accept="image/*" capture="environment" class="hidden" data-section="succulents" />
         </label>
 
         <label class="cursor-pointer bg-terracotta-100 hover:bg-orange-200/70 active:scale-95 transition text-terracotta-600 border border-terracotta-500/30 rounded-2xl p-3.5 flex flex-col items-center justify-center gap-1.5">
           <span class="text-2xl">🖼️</span>
           <span class="text-xs font-bold">من الاستوديو</span>
-          <input type="file" accept="image/*" class="hidden" onchange="handleImageUpload(event, 'succulents')" />
+          <input type="file" accept="image/*" class="hidden" data-section="succulents" />
         </label>
       </div>
 
-      <!-- حالات تجريبية سريعة -->
       <div class="pt-2 border-t border-sand-100">
         <p class="text-[11px] text-gray-500 font-semibold mb-2">أو جرّب تشخيصاً سريعاً لحالة شائعة:</p>
         <div class="flex gap-2 overflow-x-auto no-scrollbar pb-1">
-          <button type="button" onclick="runSampleDiagnosis('succulents', 'root_rot')" class="shrink-0 bg-sand-100 hover:bg-terracotta-100 text-forest-900 text-[11px] font-bold px-3 py-1.5 rounded-xl transition">
+          <button type="button" data-sample="root_rot" data-section="succulents" class="sample-diag-btn shrink-0 bg-sand-100 hover:bg-terracotta-100 text-forest-900 text-[11px] font-bold px-3 py-1.5 rounded-xl transition">
             💧 طراوة وتعفن القاعدة
           </button>
-          <button type="button" onclick="runSampleDiagnosis('succulents', 'wrinkled')" class="shrink-0 bg-sand-100 hover:bg-terracotta-100 text-forest-900 text-[11px] font-bold px-3 py-1.5 rounded-xl transition">
+          <button type="button" data-sample="wrinkled" data-section="succulents" class="sample-diag-btn shrink-0 bg-sand-100 hover:bg-terracotta-100 text-forest-900 text-[11px] font-bold px-3 py-1.5 rounded-xl transition">
             🥀 تجعد وانكماش الأوراق
           </button>
-          <button type="button" onclick="runSampleDiagnosis('succulents', 'mealybugs')" class="shrink-0 bg-sand-100 hover:bg-terracotta-100 text-forest-900 text-[11px] font-bold px-3 py-1.5 rounded-xl transition">
+          <button type="button" data-sample="mealybugs" data-section="succulents" class="sample-diag-btn shrink-0 bg-sand-100 hover:bg-terracotta-100 text-forest-900 text-[11px] font-bold px-3 py-1.5 rounded-xl transition">
             🤍 قطن أبيض (بق دقيقي)
           </button>
         </div>
       </div>
     </div>
 
-    <!-- معاينة الصورة ونتيجة الذكاء الاصطناعي -->
     <div id="result-box-succulents" class="hidden bg-white p-4 rounded-3xl border border-terracotta-500/30 shadow-md mb-5">
       <div class="relative mb-3">
         <img id="preview-img-succulents" src="" alt="صورة الصبار" class="w-full h-52 object-cover rounded-2xl border border-sand-200" />
@@ -271,23 +263,21 @@
       <div class="absolute -left-3 -bottom-3 text-7xl opacity-15 select-none">🛍️</div>
     </div>
 
-    <!-- أزرار تصنيف المتجر -->
     <div class="flex gap-2 overflow-x-auto no-scrollbar mb-4 pb-1">
-      <button type="button" onclick="filterStore('all')" id="filter-all" class="store-filter-btn bg-forest-900 text-white text-xs font-bold px-4 py-2 rounded-2xl shrink-0 transition">
+      <button type="button" data-filter="all" id="filter-all" class="store-filter-btn bg-forest-900 text-white text-xs font-bold px-4 py-2 rounded-2xl shrink-0 transition">
         الكل
       </button>
-      <button type="button" onclick="filterStore('soil')" id="filter-soil" class="store-filter-btn bg-white text-forest-900 border border-sand-200 text-xs font-bold px-4 py-2 rounded-2xl shrink-0 transition">
+      <button type="button" data-filter="soil" id="filter-soil" class="store-filter-btn bg-white text-forest-900 border border-sand-200 text-xs font-bold px-4 py-2 rounded-2xl shrink-0 transition">
         🪴 التربة والخلطات
       </button>
-      <button type="button" onclick="filterStore('fertilizer')" id="filter-fertilizer" class="store-filter-btn bg-white text-forest-900 border border-sand-200 text-xs font-bold px-4 py-2 rounded-2xl shrink-0 transition">
+      <button type="button" data-filter="fertilizer" id="filter-fertilizer" class="store-filter-btn bg-white text-forest-900 border border-sand-200 text-xs font-bold px-4 py-2 rounded-2xl shrink-0 transition">
         🧪 الأسمدة والمغذيات
       </button>
-      <button type="button" onclick="filterStore('pesticide')" id="filter-pesticide" class="store-filter-btn bg-white text-forest-900 border border-sand-200 text-xs font-bold px-4 py-2 rounded-2xl shrink-0 transition">
+      <button type="button" data-filter="pesticide" id="filter-pesticide" class="store-filter-btn bg-white text-forest-900 border border-sand-200 text-xs font-bold px-4 py-2 rounded-2xl shrink-0 transition">
         🛡️ المبيدات والوقاية
       </button>
     </div>
 
-    <!-- شبكة المنتجات -->
     <div id="store-products-grid" class="grid grid-cols-1 gap-3.5 pb-4"></div>
   </main>
 
@@ -296,17 +286,17 @@
   <!-- ========================================================= -->
   <nav class="fixed bottom-0 left-0 right-0 max-w-[480px] mx-auto bg-white/95 backdrop-blur-md border-t border-sand-200 px-3 py-2 z-40 shadow-[0_-4px_20px_rgba(0,0,0,0.05)]">
     <div class="grid grid-cols-3 gap-2">
-      <button type="button" id="nav-tropical" onclick="switchTab('tropical')" class="nav-btn active flex flex-col items-center justify-center py-2 px-1 rounded-2xl bg-forest-100 text-forest-900 transition">
+      <button type="button" data-tab="tropical" id="nav-tropical" class="nav-btn active flex flex-col items-center justify-center py-2 px-1 rounded-2xl bg-forest-100 text-forest-900 transition">
         <span class="text-xl mb-0.5">🌿</span>
         <span class="text-[11px] font-extrabold">النباتات الاستوائية</span>
       </button>
 
-      <button type="button" id="nav-succulents" onclick="switchTab('succulents')" class="nav-btn flex flex-col items-center justify-center py-2 px-1 rounded-2xl text-gray-500 hover:bg-sand-100 transition">
+      <button type="button" data-tab="succulents" id="nav-succulents" class="nav-btn flex flex-col items-center justify-center py-2 px-1 rounded-2xl text-gray-500 hover:bg-sand-100 transition">
         <span class="text-xl mb-0.5">🌵</span>
         <span class="text-[11px] font-bold">الصباريات</span>
       </button>
 
-      <button type="button" id="nav-store" onclick="switchTab('store')" class="nav-btn flex flex-col items-center justify-center py-2 px-1 rounded-2xl text-gray-500 hover:bg-sand-100 transition">
+      <button type="button" data-tab="store" id="nav-store" class="nav-btn flex flex-col items-center justify-center py-2 px-1 rounded-2xl text-gray-500 hover:bg-sand-100 transition">
         <span class="text-xl mb-0.5">🛍️</span>
         <span class="text-[11px] font-bold">متجر بيت نبات</span>
       </button>
@@ -320,7 +310,7 @@
     <div class="bg-white w-full max-w-[480px] rounded-t-3xl p-5 max-h-[85vh] flex flex-col shadow-2xl">
       <div class="flex items-center justify-between pb-3 border-b border-sand-200">
         <h3 class="text-lg font-extrabold text-forest-900">🛒 سلة مشتريات بيت نبات</h3>
-        <button type="button" onclick="closeCartModal()" class="w-8 h-8 rounded-full bg-sand-100 text-gray-600 font-bold flex items-center justify-center">✕</button>
+        <button type="button" id="close-cart-btn" class="w-8 h-8 rounded-full bg-sand-100 text-gray-600 font-bold flex items-center justify-center">✕</button>
       </div>
 
       <div id="cart-items-list" class="py-4 overflow-y-auto flex-1 space-y-3"></div>
@@ -331,7 +321,7 @@
           <span id="cart-total-price" class="text-xl font-extrabold text-forest-900">0 ₺</span>
         </div>
 
-        <button type="button" onclick="checkoutWhatsApp()" class="w-full bg-forest-900 hover:bg-forest-800 text-white font-extrabold py-3.5 rounded-2xl shadow-md transition flex items-center justify-center gap-2">
+        <button type="button" id="checkout-whatsapp-btn" class="w-full bg-forest-900 hover:bg-forest-800 text-white font-extrabold py-3.5 rounded-2xl shadow-md transition flex items-center justify-center gap-2">
           <span>📲 إتمام الطلب عبر واتساب</span>
         </button>
       </div>
@@ -345,12 +335,12 @@
     <div class="bg-white w-full max-w-[360px] rounded-3xl p-5 shadow-2xl border border-sand-200">
       <div class="flex items-center justify-between mb-3">
         <h3 class="text-base font-extrabold text-forest-900">🔐 غرفة إدارة بيت نبات</h3>
-        <button type="button" onclick="closeAdminPinModal()" class="w-7 h-7 rounded-full bg-sand-100 text-gray-600 text-xs font-bold">✕</button>
+        <button type="button" id="close-pin-btn" class="w-7 h-7 rounded-full bg-sand-100 text-gray-600 text-xs font-bold">✕</button>
       </div>
       <p class="text-xs text-gray-500 mb-3">أدخل الرمز السري للمدير لتعديل الأسعار، رقم الواتساب، وتوفر المنتجات:</p>
       <input type="password" id="admin-pin-input" inputmode="numeric" placeholder="الرمز السري (الافتراضي: 1994)" class="w-full px-3.5 py-2.5 rounded-2xl border border-sand-200 text-sm font-bold text-center focus:outline-none focus:border-forest-700 mb-3" />
       <p id="admin-pin-error" class="hidden text-xs text-red-600 font-bold text-center mb-2">الرمز السري غير صحيح</p>
-      <button type="button" onclick="verifyAdminPin()" class="w-full bg-forest-900 hover:bg-forest-800 text-white text-xs font-extrabold py-3 rounded-2xl transition">
+      <button type="button" id="verify-pin-btn" class="w-full bg-forest-900 hover:bg-forest-800 text-white text-xs font-extrabold py-3 rounded-2xl transition">
         دخول غرفة الإدارة
       </button>
     </div>
@@ -366,12 +356,11 @@
           <h3 class="text-base font-extrabold text-forest-900">⚙️ غرفة الإدارة والتعديل</h3>
           <p class="text-[11px] text-gray-500">خاصة بالمدير فقط — غير ظاهرة للعملاء</p>
         </div>
-        <button type="button" onclick="closeAdminRoom()" class="w-8 h-8 rounded-full bg-sand-100 text-gray-600 font-bold flex items-center justify-center">✕</button>
+        <button type="button" id="close-admin-btn" class="w-8 h-8 rounded-full bg-sand-100 text-gray-600 font-bold flex items-center justify-center">✕</button>
       </div>
 
       <div class="py-4 overflow-y-auto flex-1 space-y-4 no-scrollbar">
 
-        <!-- 1. إعدادات الواتساب والربط السحابي -->
         <div class="bg-forest-50 p-3.5 rounded-2xl border border-forest-600/20 space-y-2.5">
           <h4 class="text-xs font-extrabold text-forest-900">1. إعدادات التواصل والذكاء الاصطناعي</h4>
           <div>
@@ -392,13 +381,11 @@
           </div>
         </div>
 
-        <!-- 2. إدارة المنتجات (السعر + متوفر / غير متوفر + حذف) -->
         <div class="bg-sand-50 p-3.5 rounded-2xl border border-sand-200 space-y-2.5">
           <h4 class="text-xs font-extrabold text-forest-900">2. تعديل أسعار وتوفر المنتجات الحالية</h4>
           <div id="admin-products-list" class="space-y-2.5"></div>
         </div>
 
-        <!-- 3. إضافة منتج جديد -->
         <div class="bg-white p-3.5 rounded-2xl border border-sand-200 space-y-2.5">
           <h4 class="text-xs font-extrabold text-forest-900">3. إضافة منتج جديد للمتجر</h4>
           <input type="text" id="new-prod-name" placeholder="اسم المنتج (مثال: سماد عضوي سائل 500 مل)" class="w-full px-3 py-2 rounded-xl border border-sand-200 text-xs font-bold" />
@@ -411,7 +398,7 @@
             <input type="number" id="new-prod-price" placeholder="السعر بالليرة (₺)" class="px-3 py-2 rounded-xl border border-sand-200 text-xs font-bold" />
           </div>
           <input type="text" id="new-prod-desc" placeholder="وصف مختصر للمنتج وطريقة الاستخدام" class="w-full px-3 py-2 rounded-xl border border-sand-200 text-xs" />
-          <button type="button" onclick="adminAddProduct()" class="w-full bg-terracotta-500 hover:bg-terracotta-600 text-white text-xs font-extrabold py-2.5 rounded-xl transition">
+          <button type="button" id="admin-add-prod-btn" class="w-full bg-terracotta-500 hover:bg-terracotta-600 text-white text-xs font-extrabold py-2.5 rounded-xl transition">
             + إضافة المنتج للقائمة
           </button>
         </div>
@@ -419,7 +406,7 @@
       </div>
 
       <div class="pt-3 border-t border-sand-200 flex gap-2">
-        <button type="button" onclick="saveAdminChanges()" class="flex-1 bg-forest-900 hover:bg-forest-800 text-white text-xs font-extrabold py-3.5 rounded-2xl shadow-md transition">
+        <button type="button" id="save-admin-btn" class="flex-1 bg-forest-900 hover:bg-forest-800 text-white text-xs font-extrabold py-3.5 rounded-2xl shadow-md transition">
           💾 حفظ ونشر التعديلات الآن
         </button>
       </div>
@@ -429,7 +416,7 @@
 </div>
 
 <script>
-  // البيانات الافتراضية للمتجر والإعدادات
+(function () {
   const DEFAULT_CONFIG = {
     whatsapp: '905000000000',
     apiKey: '',
@@ -500,260 +487,7 @@
     }
   ];
 
-  let appConfig = { ...DEFAULT_CONFIG };
-  let storeProducts = JSON.parse(JSON.stringify(DEFAULT_PRODUCTS));
-  let cart = [];
-  let currentStoreFilter = 'all';
-
-  // تحميل الإعدادات والمنتجات المحفوظة (محلياً + سحابياً إن وُجد)
-  async function loadAppData() {
-    try {
-      const savedConfig = localStorage.getItem('ph_admin_config_v1');
-      if (savedConfig) {
-        appConfig = { ...DEFAULT_CONFIG, ...JSON.parse(savedConfig) };
-      }
-      const savedProducts = localStorage.getItem('ph_store_products_v1');
-      if (savedProducts) {
-        storeProducts = JSON.parse(savedProducts);
-      }
-    } catch (e) {}
-
-    // إذا تم ربط Firebase Realtime Database، اجلب أحدث نسخة للعملاء
-    if (appConfig.firebaseUrl && appConfig.firebaseUrl.startsWith('http')) {
-      try {
-        const cleanUrl = appConfig.firebaseUrl.replace(/\/$/, '') + '/plant_house_store.json';
-        const res = await fetch(cleanUrl);
-        if (res.ok) {
-          const cloudData = await res.json();
-          if (cloudData) {
-            if (cloudData.whatsapp) appConfig.whatsapp = cloudData.whatsapp;
-            if (Array.isArray(cloudData.products) && cloudData.products.length > 0) {
-              storeProducts = cloudData.products;
-              localStorage.setItem('ph_store_products_v1', JSON.stringify(storeProducts));
-            }
-          }
-        }
-      } catch (err) {}
-    }
-
-    renderStoreProducts(currentStoreFilter);
-    updateCartUI();
-  }
-
-  // =========================================================
-  // 0. نظام الدخول السري لغرفة الإدارة (5 ضغطات على الشعار)
-  // =========================================================
-  let logoTapCount = 0;
-  let logoTapTimer = null;
-
-  function handleLogoTap() {
-    logoTapCount += 1;
-    clearTimeout(logoTapTimer);
-    if (logoTapCount >= 5) {
-      logoTapCount = 0;
-      openAdminPinModal();
-      return;
-    }
-    logoTapTimer = setTimeout(() => {
-      logoTapCount = 0;
-    }, 1500);
-  }
-
-  function openAdminPinModal() {
-    document.getElementById('admin-pin-input').value = '';
-    document.getElementById('admin-pin-error').classList.add('hidden');
-    document.getElementById('admin-pin-modal').classList.remove('hidden');
-  }
-
-  function closeAdminPinModal() {
-    document.getElementById('admin-pin-modal').classList.add('hidden');
-  }
-
-  function verifyAdminPin() {
-    const entered = document.getElementById('admin-pin-input').value.trim();
-    if (entered === String(appConfig.adminPin || '1994')) {
-      closeAdminPinModal();
-      openAdminRoom();
-    } else {
-      document.getElementById('admin-pin-error').classList.remove('hidden');
-    }
-  }
-
-  function openAdminRoom() {
-    document.getElementById('admin-whatsapp-input').value = appConfig.whatsapp || '';
-    document.getElementById('admin-apikey-input').value = appConfig.apiKey || '';
-    document.getElementById('admin-firebase-input').value = appConfig.firebaseUrl || '';
-    document.getElementById('admin-newpin-input').value = appConfig.adminPin || '1994';
-    renderAdminProductsList();
-    document.getElementById('admin-room-modal').classList.remove('hidden');
-  }
-
-  function closeAdminRoom() {
-    document.getElementById('admin-room-modal').classList.add('hidden');
-  }
-
-  function renderAdminProductsList() {
-    const container = document.getElementById('admin-products-list');
-    if (!container) return;
-
-    container.innerHTML = storeProducts.map((p, index) => `
-      <div class="bg-white p-3 rounded-2xl border border-sand-200 space-y-2">
-        <div class="flex items-start justify-between gap-2">
-          <div class="flex-1">
-            <input type="text" value="${p.name}" onchange="updateAdminProductField(${index}, 'name', this.value)" class="w-full text-xs font-extrabold text-forest-900 border-b border-sand-200 pb-1 focus:outline-none" />
-            <span class="text-[10px] text-gray-400 font-bold">${p.categoryName}</span>
-          </div>
-          <button type="button" onclick="adminDeleteProduct(${index})" class="text-xs text-red-500 font-bold px-2 py-1 rounded-lg bg-red-50">حذف</button>
-        </div>
-
-        <div class="flex items-center justify-between gap-2 pt-1">
-          <div class="flex items-center gap-1.5">
-            <span class="text-[11px] font-bold text-gray-600">السعر (₺):</span>
-            <input type="number" value="${p.price}" onchange="updateAdminProductField(${index}, 'price', Number(this.value))" class="w-20 px-2 py-1 rounded-xl border border-sand-200 text-xs font-extrabold text-terracotta-600 text-center" />
-          </div>
-
-          <button type="button" onclick="toggleAdminProductAvailable(${index})" class="px-3 py-1.5 rounded-xl text-[11px] font-extrabold transition ${p.available !== false ? 'bg-forest-100 text-forest-900' : 'bg-red-100 text-red-700'}">
-            ${p.available !== false ? '✅ متوفر' : '❌ غير متوفر'}
-          </button>
-        </div>
-      </div>
-    `).join('');
-  }
-
-  function updateAdminProductField(index, field, value) {
-    if (storeProducts[index]) {
-      storeProducts[index][field] = value;
-    }
-  }
-
-  function toggleAdminProductAvailable(index) {
-    if (storeProducts[index]) {
-      storeProducts[index].available = storeProducts[index].available === false ? true : false;
-      renderAdminProductsList();
-    }
-  }
-
-  function adminDeleteProduct(index) {
-    if (confirm('هل تريد حذف هذا المنتج من المتجر؟')) {
-      storeProducts.splice(index, 1);
-      renderAdminProductsList();
-    }
-  }
-
-  function adminAddProduct() {
-    const name = document.getElementById('new-prod-name').value.trim();
-    const category = document.getElementById('new-prod-category').value;
-    const price = Number(document.getElementById('new-prod-price').value);
-    const desc = document.getElementById('new-prod-desc').value.trim();
-
-    if (!name || !price || price <= 0) {
-      alert('يرجى إدخال اسم المنتج والسعر بالليرة التركية.');
-      return;
-    }
-
-    const categoryMap = {
-      soil: { label: 'التربة والخلطات', icon: '🪴' },
-      fertilizer: { label: 'الأسمدة والمغذيات', icon: '🧪' },
-      pesticide: { label: 'المبيدات والوقاية', icon: '🛡️' }
-    };
-
-    storeProducts.push({
-      id: Date.now(),
-      category: category,
-      categoryName: categoryMap[category].label,
-      name: name,
-      desc: desc || 'منتج أصلي من متجر بيت نبات للعناية بالنباتات المنزلية.',
-      price: price,
-      icon: categoryMap[category].icon,
-      available: true
-    });
-
-    document.getElementById('new-prod-name').value = '';
-    document.getElementById('new-prod-price').value = '';
-    document.getElementById('new-prod-desc').value = '';
-    renderAdminProductsList();
-  }
-
-  async function saveAdminChanges() {
-    const newWhatsapp = document.getElementById('admin-whatsapp-input').value.trim().replace(/[^0-9]/g, '');
-    const newApiKey = document.getElementById('admin-apikey-input').value.trim();
-    const newFirebase = document.getElementById('admin-firebase-input').value.trim();
-    const newPin = document.getElementById('admin-newpin-input').value.trim();
-
-    if (newWhatsapp) appConfig.whatsapp = newWhatsapp;
-    appConfig.apiKey = newApiKey;
-    appConfig.firebaseUrl = newFirebase;
-    if (newPin) appConfig.adminPin = newPin;
-
-    localStorage.setItem('ph_admin_config_v1', JSON.stringify(appConfig));
-    localStorage.setItem('ph_store_products_v1', JSON.stringify(storeProducts));
-
-    // مزامنة سحابية فورية إذا تم وضع رابط Firebase
-    if (appConfig.firebaseUrl && appConfig.firebaseUrl.startsWith('http')) {
-      try {
-        const cleanUrl = appConfig.firebaseUrl.replace(/\/$/, '') + '/plant_house_store.json';
-        await fetch(cleanUrl, {
-          method: 'PUT',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({
-            whatsapp: appConfig.whatsapp,
-            products: storeProducts,
-            updatedAt: new Date().toISOString()
-          })
-        });
-      } catch (err) {
-        alert('تم الحفظ على هاتفك، لكن تعذر الإرسال للسحابة. تأكد من رابط Firebase.');
-      }
-    }
-
-    // إزالة المنتجات غير المتوفرة من سلة العميل الحالية إن وُجدت
-    cart = cart.filter(item => {
-      const latest = storeProducts.find(p => p.id === item.id);
-      return latest && latest.available !== false;
-    });
-
-    renderStoreProducts(currentStoreFilter);
-    updateCartUI();
-    closeAdminRoom();
-    alert('✅ تم حفظ التعديلات وتحديث المتجر بنجاح!');
-  }
-
-  // =========================================================
-  // 1. دالة التنقل بين الطبقات الثلاث (الصفحات)
-  // =========================================================
-  function switchTab(tabName) {
-    document.querySelectorAll('.tab-page').forEach(page => {
-      page.classList.remove('active');
-    });
-
-    const targetPage = document.getElementById('page-' + tabName);
-    if (targetPage) {
-      targetPage.classList.add('active');
-    }
-
-    document.querySelectorAll('.nav-btn').forEach(btn => {
-      btn.classList.remove('active', 'bg-forest-100', 'bg-terracotta-100', 'text-forest-900', 'text-terracotta-600');
-      btn.classList.add('text-gray-500');
-    });
-
-    const activeBtn = document.getElementById('nav-' + tabName);
-    if (activeBtn) {
-      activeBtn.classList.remove('text-gray-500');
-      activeBtn.classList.add('active');
-      if (tabName === 'succulents') {
-        activeBtn.classList.add('bg-terracotta-100', 'text-terracotta-600');
-      } else {
-        activeBtn.classList.add('bg-forest-100', 'text-forest-900');
-      }
-    }
-
-    window.scrollTo({ top: 0, behavior: 'smooth' });
-  }
-
-  // =========================================================
-  // 2. التشخيص التجريبي السريع + رفع الصور
-  // =========================================================
-  const sampleCases = {
+  const SAMPLE_CASES = {
     yellow_leaves: {
       img: 'https://images.unsplash.com/photo-1597055181300-b3633f207519?auto=format&fit=crop&w=800&q=80',
       plant: 'بوتس ذهبي (Epipremnum aureum)',
@@ -828,8 +562,97 @@
     }
   };
 
+  let appConfig = Object.assign({}, DEFAULT_CONFIG);
+  let storeProducts = JSON.parse(JSON.stringify(DEFAULT_PRODUCTS));
+  let cart = [];
+  let currentStoreFilter = 'all';
+  let logoTapCount = 0;
+  let logoTapTimer = null;
+
+  function escapeHtml(text) {
+    return String(text || '')
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;');
+  }
+
+  function switchTab(tabName) {
+    document.querySelectorAll('.tab-page').forEach(function (page) {
+      page.classList.remove('active');
+    });
+
+    const targetPage = document.getElementById('page-' + tabName);
+    if (targetPage) {
+      targetPage.classList.add('active');
+    }
+
+    document.querySelectorAll('.nav-btn').forEach(function (btn) {
+      btn.classList.remove('active', 'bg-forest-100', 'bg-terracotta-100', 'text-forest-900', 'text-terracotta-600');
+      btn.classList.add('text-gray-500');
+    });
+
+    const activeBtn = document.getElementById('nav-' + tabName);
+    if (activeBtn) {
+      activeBtn.classList.remove('text-gray-500');
+      activeBtn.classList.add('active');
+      if (tabName === 'succulents') {
+        activeBtn.classList.add('bg-terracotta-100', 'text-terracotta-600');
+      } else {
+        activeBtn.classList.add('bg-forest-100', 'text-forest-900');
+      }
+    }
+
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  function renderDiagnosisCard(container, data) {
+    const safeSteps = Array.isArray(data.steps) && data.steps.length > 0
+      ? data.steps
+      : [
+          'تأكد من فحص رطوبة التربة على عمق 3 سم قبل الري القادم.',
+          'وفّر إضاءة ساطعة غير مباشرة بعيداً عن التيارات الهوائية.',
+          'استخدم التربة أو السماد المناسب من متجر بيت نبات.'
+        ];
+
+    const stepsHtml = safeSteps.map(function (step, idx) {
+      return (
+        '<li class="flex items-start gap-2 text-xs text-gray-700 leading-relaxed">' +
+          '<span class="bg-forest-100 text-forest-900 font-extrabold w-5 h-5 rounded-full flex items-center justify-center shrink-0 mt-0.5">' + (idx + 1) + '</span>' +
+          '<span>' + escapeHtml(step) + '</span>' +
+        '</li>'
+      );
+    }).join('');
+
+    const recCat = escapeHtml(data.recommendedCategory || 'all');
+    const recText = escapeHtml(data.recommendedText || 'انتقل إلى متجر بيت نبات');
+
+    container.innerHTML =
+      '<div class="bg-forest-50 p-3.5 rounded-2xl border border-forest-600/20">' +
+        '<p class="text-[11px] text-forest-700 font-bold">النبات المتوقع:</p>' +
+        '<h3 class="text-base font-extrabold text-forest-900 mb-2">' + escapeHtml(data.plant || 'نبات منزلي') + '</h3>' +
+        '<p class="text-[11px] text-terracotta-600 font-bold">التشخيص:</p>' +
+        '<p class="text-xs font-bold text-gray-800">' + escapeHtml(data.issue || 'فحص أولي') + '</p>' +
+      '</div>' +
+      '<div>' +
+        '<h4 class="text-xs font-extrabold text-forest-900 mb-2">خطة العلاج الفورية:</h4>' +
+        '<ul class="space-y-2">' + stepsHtml + '</ul>' +
+      '</div>' +
+      '<button type="button" data-go-category="' + recCat + '" class="go-store-rec-btn w-full bg-forest-900 hover:bg-forest-800 text-white text-xs font-extrabold py-3 rounded-2xl transition flex items-center justify-center gap-2 shadow-sm">' +
+        '<span>🛍️ ' + recText + '</span>' +
+      '</button>';
+
+    const recBtn = container.querySelector('.go-store-rec-btn');
+    if (recBtn) {
+      recBtn.addEventListener('click', function () {
+        switchTab('store');
+        filterStore(recCat);
+      });
+    }
+  }
+
   function runSampleDiagnosis(section, caseKey) {
-    const data = sampleCases[caseKey];
+    const data = SAMPLE_CASES[caseKey];
     if (!data) return;
 
     const resultBox = document.getElementById('result-box-' + section);
@@ -837,38 +660,43 @@
     const loadingEl = document.getElementById('loading-' + section);
     const contentEl = document.getElementById('diagnosis-content-' + section);
 
+    if (!resultBox || !previewImg || !loadingEl || !contentEl) return;
+
     resultBox.classList.remove('hidden');
     previewImg.src = data.img;
     contentEl.innerHTML = '';
     loadingEl.classList.remove('hidden');
 
-    setTimeout(() => {
+    setTimeout(function () {
       loadingEl.classList.add('hidden');
       renderDiagnosisCard(contentEl, data);
-    }, 650);
+    }, 550);
   }
 
   function handleImageUpload(event, section) {
-    const file = event.target.files[0];
+    const input = event.target;
+    const file = input && input.files && input.files[0];
     if (!file) return;
+
+    const resultBox = document.getElementById('result-box-' + section);
+    const previewImg = document.getElementById('preview-img-' + section);
+    const loadingEl = document.getElementById('loading-' + section);
+    const contentEl = document.getElementById('diagnosis-content-' + section);
+
+    if (!resultBox || !previewImg || !loadingEl || !contentEl) return;
 
     const reader = new FileReader();
     reader.onload = async function (e) {
       const base64DataUrl = e.target.result;
-      const resultBox = document.getElementById('result-box-' + section);
-      const previewImg = document.getElementById('preview-img-' + section);
-      const loadingEl = document.getElementById('loading-' + section);
-      const contentEl = document.getElementById('diagnosis-content-' + section);
-
       resultBox.classList.remove('hidden');
       previewImg.src = base64DataUrl;
       contentEl.innerHTML = '';
       loadingEl.classList.remove('hidden');
 
-      const activeApiKey = appConfig.apiKey || '';
+      const activeApiKey = (appConfig.apiKey || '').trim();
 
       if (!activeApiKey) {
-        setTimeout(() => {
+        setTimeout(function () {
           loadingEl.classList.add('hidden');
           renderDiagnosisCard(contentEl, {
             plant: section === 'tropical' ? 'نبات استوائي (تم استلام الصورة بنجاح)' : 'صبار / عصارية (تم استلام الصورة بنجاح)',
@@ -881,30 +709,39 @@
             recommendedCategory: 'all',
             recommendedText: 'تصفح منتجات العناية في متجر بيت نبات'
           });
-        }, 800);
+        }, 650);
+        input.value = '';
         return;
       }
 
       try {
         const base64Clean = base64DataUrl.split(',')[1];
-        const prompt = `أنت خبير زراعي في تطبيق بيت نبات. حلل صورة هذا النبات (${section === 'tropical' ? 'نبات استوائي' : 'صبار أو عصارية'}) وأجب بصيغة JSON فقط بالحقول التالية:
-        {"plant": "اسم النبات", "issue": "المشكلة الظاهرة باختصار", "steps": ["خطوة 1", "خطوة 2", "خطوة 3"], "recommendedCategory": "soil أو fertilizer أو pesticide"}`;
+        const prompt =
+          'أنت خبير زراعي في تطبيق بيت نبات. حلل صورة هذا النبات (' +
+          (section === 'tropical' ? 'نبات استوائي' : 'صبار أو عصارية') +
+          ') وأجب بصيغة JSON فقط بالحقول التالية: ' +
+          '{"plant": "اسم النبات", "issue": "المشكلة الظاهرة باختصار", "steps": ["خطوة 1", "خطوة 2", "خطوة 3"], "recommendedCategory": "soil أو fertilizer أو pesticide"}';
 
-        const response = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${activeApiKey}`, {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({
-            contents: [{
-              parts: [
-                { text: prompt },
-                { inline_data: { mime_type: file.type, data: base64Clean } }
-              ]
-            }]
-          })
-        });
+        const response = await fetch(
+          'https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=' + encodeURIComponent(activeApiKey),
+          {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              contents: [{
+                parts: [
+                  { text: prompt },
+                  { inline_data: { mime_type: file.type || 'image/jpeg', data: base64Clean } }
+                ]
+              }]
+            })
+          }
+        );
 
         const json = await response.json();
-        const rawText = json.candidates[0].content.parts[0].text.replace(/```json|```/g, '').trim();
+        const rawText = (((json.candidates || [])[0] || {}).content || {}).parts
+          ? json.candidates[0].content.parts[0].text.replace(/```json|```/g, '').trim()
+          : '';
         const parsed = JSON.parse(rawText);
         parsed.recommendedText = 'عرض المنتجات المناسبة في متجر بيت نبات';
 
@@ -912,150 +749,134 @@
         renderDiagnosisCard(contentEl, parsed);
       } catch (err) {
         loadingEl.classList.add('hidden');
-        contentEl.innerHTML = `<div class="p-3 rounded-2xl bg-red-50 text-red-700 text-xs font-bold">تعذر الاتصال بالخادم حالياً، يرجى التأكد من مفتاح API أو الاتصال بالإنترنت.</div>`;
+        contentEl.innerHTML =
+          '<div class="p-3 rounded-2xl bg-red-50 text-red-700 text-xs font-bold">' +
+            'تعذر الاتصال بالخادم حالياً، يرجى التأكد من مفتاح API أو الاتصال بالإنترنت.' +
+          '</div>';
       }
+      input.value = '';
     };
     reader.readAsDataURL(file);
   }
 
-  function renderDiagnosisCard(container, data) {
-    const stepsHtml = data.steps.map((step, idx) => `
-      <li class="flex items-start gap-2 text-xs text-gray-700 leading-relaxed">
-        <span class="bg-forest-100 text-forest-900 font-extrabold w-5 h-5 rounded-full flex items-center justify-center shrink-0 mt-0.5">${idx + 1}</span>
-        <span>${step}</span>
-      </li>
-    `).join('');
-
-    container.innerHTML = `
-      <div class="bg-forest-50 p-3.5 rounded-2xl border border-forest-600/20">
-        <p class="text-[11px] text-forest-700 font-bold">النبات المتوقع:</p>
-        <h3 class="text-base font-extrabold text-forest-900 mb-2">${data.plant}</h3>
-        <p class="text-[11px] text-terracotta-600 font-bold">التشخيص:</p>
-        <p class="text-xs font-bold text-gray-800">${data.issue}</p>
-      </div>
-
-      <div>
-        <h4 class="text-xs font-extrabold text-forest-900 mb-2">خطة العلاج الفورية:</h4>
-        <ul class="space-y-2">${stepsHtml}</ul>
-      </div>
-
-      <button type="button" onclick="goToStoreCategory('${data.recommendedCategory}')" class="w-full bg-forest-900 hover:bg-forest-800 text-white text-xs font-extrabold py-3 rounded-2xl transition flex items-center justify-center gap-2 shadow-sm">
-        <span>🛍️ ${data.recommendedText || 'انتقل إلى متجر بيت نبات'}</span>
-      </button>
-    `;
-  }
-
-  function goToStoreCategory(category) {
-    switchTab('store');
-    filterStore(category || 'all');
-  }
-
-  // =========================================================
-  // 3. إدارة المتجر والسلة بالليرة التركية (₺)
-  // =========================================================
-  function renderStoreProducts(category = 'all') {
-    currentStoreFilter = category;
+  function renderStoreProducts(category) {
+    const activeCat = category || 'all';
+    currentStoreFilter = activeCat;
     const grid = document.getElementById('store-products-grid');
     if (!grid) return;
 
-    const filtered = category === 'all'
+    const filtered = activeCat === 'all'
       ? storeProducts
-      : storeProducts.filter(p => p.category === category);
+      : storeProducts.filter(function (p) { return p.category === activeCat; });
 
-    grid.innerHTML = filtered.map(product => {
+    grid.innerHTML = filtered.map(function (product) {
       const isAvailable = product.available !== false;
-      return `
-        <div class="bg-white p-4 rounded-3xl border border-sand-200 shadow-sm flex items-start gap-3.5 ${!isAvailable ? 'opacity-70' : ''}">
-          <div class="w-14 h-14 rounded-2xl bg-forest-50 border border-forest-100 flex items-center justify-center text-3xl shrink-0">
-            ${product.icon}
-          </div>
-          <div class="flex-1">
-            <div class="flex items-center justify-between gap-1 mb-1">
-              <span class="inline-block text-[10px] font-bold text-forest-700 bg-forest-50 px-2.5 py-0.5 rounded-full">
-                ${product.categoryName}
-              </span>
-              ${!isAvailable ? '<span class="inline-block text-[10px] font-extrabold text-red-700 bg-red-100 px-2.5 py-0.5 rounded-full">نفدت الكمية</span>' : ''}
-            </div>
-            <h3 class="text-sm font-extrabold text-forest-900 leading-snug mb-1">${product.name}</h3>
-            <p class="text-[11px] text-gray-500 leading-relaxed mb-3">${product.desc}</p>
-            <div class="flex items-center justify-between">
-              <span class="text-base font-extrabold text-terracotta-600">${product.price} ₺</span>
-              ${isAvailable
-                ? `<button type="button" onclick="addToCart(${product.id})" class="bg-forest-900 hover:bg-forest-800 active:scale-95 text-white text-xs font-bold px-4 py-2 rounded-xl transition">+ أضف للسلة</button>`
-                : `<button type="button" disabled class="bg-gray-200 text-gray-500 text-xs font-bold px-4 py-2 rounded-xl cursor-not-allowed">غير متوفر حالياً</button>`
-              }
-            </div>
-          </div>
-        </div>
-      `;
+      return (
+        '<div class="bg-white p-4 rounded-3xl border border-sand-200 shadow-sm flex items-start gap-3.5 ' + (!isAvailable ? 'opacity-70' : '') + '">' +
+          '<div class="w-14 h-14 rounded-2xl bg-forest-50 border border-forest-100 flex items-center justify-center text-3xl shrink-0">' +
+            escapeHtml(product.icon || '🌿') +
+          '</div>' +
+          '<div class="flex-1">' +
+            '<div class="flex items-center justify-between gap-1 mb-1">' +
+              '<span class="inline-block text-[10px] font-bold text-forest-700 bg-forest-50 px-2.5 py-0.5 rounded-full">' +
+                escapeHtml(product.categoryName) +
+              '</span>' +
+              (!isAvailable ? '<span class="inline-block text-[10px] font-extrabold text-red-700 bg-red-100 px-2.5 py-0.5 rounded-full">نفدت الكمية</span>' : '') +
+            '</div>' +
+            '<h3 class="text-sm font-extrabold text-forest-900 leading-snug mb-1">' + escapeHtml(product.name) + '</h3>' +
+            '<p class="text-[11px] text-gray-500 leading-relaxed mb-3">' + escapeHtml(product.desc) + '</p>' +
+            '<div class="flex items-center justify-between">' +
+              '<span class="text-base font-extrabold text-terracotta-600">' + Number(product.price || 0) + ' ₺</span>' +
+              (isAvailable
+                ? '<button type="button" data-add-id="' + product.id + '" class="add-to-cart-btn bg-forest-900 hover:bg-forest-800 active:scale-95 text-white text-xs font-bold px-4 py-2 rounded-xl transition">+ أضف للسلة</button>'
+                : '<button type="button" disabled class="bg-gray-200 text-gray-500 text-xs font-bold px-4 py-2 rounded-xl cursor-not-allowed">غير متوفر حالياً</button>') +
+            '</div>' +
+          '</div>' +
+        '</div>'
+      );
     }).join('');
+
+    grid.querySelectorAll('.add-to-cart-btn').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        addToCart(Number(btn.getAttribute('data-add-id')));
+      });
+    });
   }
 
   function filterStore(category) {
-    document.querySelectorAll('.store-filter-btn').forEach(btn => {
+    const activeCat = category || 'all';
+    document.querySelectorAll('.store-filter-btn').forEach(function (btn) {
       btn.classList.remove('bg-forest-900', 'text-white');
       btn.classList.add('bg-white', 'text-forest-900', 'border', 'border-sand-200');
     });
 
-    const activeFilter = document.getElementById('filter-' + category);
+    const activeFilter = document.getElementById('filter-' + activeCat);
     if (activeFilter) {
       activeFilter.classList.remove('bg-white', 'text-forest-900', 'border', 'border-sand-200');
       activeFilter.classList.add('bg-forest-900', 'text-white');
     }
 
-    renderStoreProducts(category);
+    renderStoreProducts(activeCat);
   }
 
   function addToCart(productId) {
-    const product = storeProducts.find(p => p.id === productId);
+    const product = storeProducts.find(function (p) { return p.id === productId; });
     if (!product || product.available === false) return;
 
-    const existing = cart.find(item => item.id === productId);
+    const existing = cart.find(function (item) { return item.id === productId; });
     if (existing) {
       existing.qty += 1;
     } else {
-      cart.push({ ...product, qty: 1 });
+      cart.push(Object.assign({}, product, { qty: 1 }));
     }
     updateCartUI();
   }
 
   function changeCartQty(productId, delta) {
-    const item = cart.find(i => i.id === productId);
+    const item = cart.find(function (i) { return i.id === productId; });
     if (!item) return;
 
     item.qty += delta;
     if (item.qty <= 0) {
-      cart = cart.filter(i => i.id !== productId);
+      cart = cart.filter(function (i) { return i.id !== productId; });
     }
     updateCartUI();
   }
 
   function updateCartUI() {
-    const totalCount = cart.reduce((sum, item) => sum + item.qty, 0);
-    const totalPrice = cart.reduce((sum, item) => sum + (item.price * item.qty), 0);
+    const totalCount = cart.reduce(function (sum, item) { return sum + item.qty; }, 0);
+    const totalPrice = cart.reduce(function (sum, item) { return sum + (item.price * item.qty); }, 0);
 
     document.getElementById('cart-badge').textContent = totalCount;
-    document.getElementById('cart-total-price').textContent = `${totalPrice} ₺`;
+    document.getElementById('cart-total-price').textContent = totalPrice + ' ₺';
 
     const listEl = document.getElementById('cart-items-list');
     if (cart.length === 0) {
-      listEl.innerHTML = `<p class="text-center text-sm text-gray-400 py-8 font-bold">السلة فارغة حالياً</p>`;
+      listEl.innerHTML = '<p class="text-center text-sm text-gray-400 py-8 font-bold">السلة فارغة حالياً</p>';
       return;
     }
 
-    listEl.innerHTML = cart.map(item => `
-      <div class="flex items-center justify-between bg-sand-50 p-3 rounded-2xl border border-sand-200">
-        <div class="flex-1 pl-2">
-          <h4 class="text-xs font-extrabold text-forest-900">${item.name}</h4>
-          <p class="text-xs font-bold text-terracotta-600 mt-0.5">${item.price * item.qty} ₺</p>
-        </div>
-        <div class="flex items-center gap-2">
-          <button type="button" onclick="changeCartQty(${item.id}, -1)" class="w-7 h-7 rounded-xl bg-white border border-sand-200 font-extrabold text-forest-900">-</button>
-          <span class="text-xs font-extrabold w-5 text-center">${item.qty}</span>
-          <button type="button" onclick="changeCartQty(${item.id}, 1)" class="w-7 h-7 rounded-xl bg-forest-900 text-white font-extrabold">+</button>
-        </div>
-      </div>
-    `).join('');
+    listEl.innerHTML = cart.map(function (item) {
+      return (
+        '<div class="flex items-center justify-between bg-sand-50 p-3 rounded-2xl border border-sand-200">' +
+          '<div class="flex-1 pl-2">' +
+            '<h4 class="text-xs font-extrabold text-forest-900">' + escapeHtml(item.name) + '</h4>' +
+            '<p class="text-xs font-bold text-terracotta-600 mt-0.5">' + (item.price * item.qty) + ' ₺</p>' +
+          '</div>' +
+          '<div class="flex items-center gap-2">' +
+            '<button type="button" data-qty-id="' + item.id + '" data-delta="-1" class="cart-qty-btn w-7 h-7 rounded-xl bg-white border border-sand-200 font-extrabold text-forest-900">-</button>' +
+            '<span class="text-xs font-extrabold w-5 text-center">' + item.qty + '</span>' +
+            '<button type="button" data-qty-id="' + item.id + '" data-delta="1" class="cart-qty-btn w-7 h-7 rounded-xl bg-forest-900 text-white font-extrabold">+</button>' +
+          '</div>' +
+        '</div>'
+      );
+    }).join('');
+
+    listEl.querySelectorAll('.cart-qty-btn').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        changeCartQty(Number(btn.getAttribute('data-qty-id')), Number(btn.getAttribute('data-delta')));
+      });
+    });
   }
 
   function openCartModal() {
@@ -1073,26 +894,268 @@
       return;
     }
 
-    const totalPrice = cart.reduce((sum, item) => sum + (item.price * item.qty), 0);
-    let message = 'مرحباً متجر بيت نبات 🌿، أود طلب المنتجات التالية:
-
-';
-    cart.forEach(item => {
-      message += `• ${item.name} (العدد: ${item.qty}) = ${item.price * item.qty} ₺
-`;
+    const totalPrice = cart.reduce(function (sum, item) { return sum + (item.price * item.qty); }, 0);
+    const lines = ['مرحباً متجر بيت نبات 🌿، أود طلب المنتجات التالية:', ''];
+    cart.forEach(function (item) {
+      lines.push('• ' + item.name + ' (العدد: ' + item.qty + ') = ' + (item.price * item.qty) + ' ₺');
     });
-    message += `
-الإجمالي: ${totalPrice} ₺`;
+    lines.push('');
+    lines.push('الإجمالي: ' + totalPrice + ' ₺');
 
-    const phoneNumber = appConfig.whatsapp || '905000000000';
-    const url = `https://wa.me/${phoneNumber}?text=${encodeURIComponent(message)}`;
+    const phoneNumber = (appConfig.whatsapp || '905000000000').replace(/[^0-9]/g, '') || '905000000000';
+    const url = 'https://wa.me/' + phoneNumber + '?text=' + encodeURIComponent(lines.join('
+'));
     window.open(url, '_blank');
   }
 
-  // تشغيل المتجر وتحميل البيانات عند فتح التطبيق
-  document.addEventListener('DOMContentLoaded', () => {
+  function handleLogoTap() {
+    logoTapCount += 1;
+    clearTimeout(logoTapTimer);
+    if (logoTapCount >= 5) {
+      logoTapCount = 0;
+      document.getElementById('admin-pin-input').value = '';
+      document.getElementById('admin-pin-error').classList.add('hidden');
+      document.getElementById('admin-pin-modal').classList.remove('hidden');
+      return;
+    }
+    logoTapTimer = setTimeout(function () {
+      logoTapCount = 0;
+    }, 2000);
+  }
+
+  function verifyAdminPin() {
+    const entered = document.getElementById('admin-pin-input').value.trim();
+    if (entered === String(appConfig.adminPin || '1994')) {
+      document.getElementById('admin-pin-modal').classList.add('hidden');
+      document.getElementById('admin-whatsapp-input').value = appConfig.whatsapp || '';
+      document.getElementById('admin-apikey-input').value = appConfig.apiKey || '';
+      document.getElementById('admin-firebase-input').value = appConfig.firebaseUrl || '';
+      document.getElementById('admin-newpin-input').value = appConfig.adminPin || '1994';
+      renderAdminProductsList();
+      document.getElementById('admin-room-modal').classList.remove('hidden');
+    } else {
+      document.getElementById('admin-pin-error').classList.remove('hidden');
+    }
+  }
+
+  function renderAdminProductsList() {
+    const container = document.getElementById('admin-products-list');
+    if (!container) return;
+
+    container.innerHTML = storeProducts.map(function (p, index) {
+      const available = p.available !== false;
+      return (
+        '<div class="bg-white p-3 rounded-2xl border border-sand-200 space-y-2">' +
+          '<div class="flex items-start justify-between gap-2">' +
+            '<div class="flex-1">' +
+              '<input type="text" data-idx="' + index + '" data-field="name" value="' + escapeHtml(p.name) + '" class="admin-prod-input w-full text-xs font-extrabold text-forest-900 border-b border-sand-200 pb-1 focus:outline-none" />' +
+              '<span class="text-[10px] text-gray-400 font-bold">' + escapeHtml(p.categoryName) + '</span>' +
+            '</div>' +
+            '<button type="button" data-idx="' + index + '" class="admin-del-btn text-xs text-red-500 font-bold px-2 py-1 rounded-lg bg-red-50">حذف</button>' +
+          '</div>' +
+          '<div class="flex items-center justify-between gap-2 pt-1">' +
+            '<div class="flex items-center gap-1.5">' +
+              '<span class="text-[11px] font-bold text-gray-600">السعر (₺):</span>' +
+              '<input type="number" data-idx="' + index + '" data-field="price" value="' + Number(p.price || 0) + '" class="admin-prod-input w-20 px-2 py-1 rounded-xl border border-sand-200 text-xs font-extrabold text-terracotta-600 text-center" />' +
+            '</div>' +
+            '<button type="button" data-idx="' + index + '" class="admin-avail-btn px-3 py-1.5 rounded-xl text-[11px] font-extrabold transition ' + (available ? 'bg-forest-100 text-forest-900' : 'bg-red-100 text-red-700') + '">' +
+              (available ? '✅ متوفر' : '❌ غير متوفر') +
+            '</button>' +
+          '</div>' +
+        '</div>'
+      );
+    }).join('');
+
+    container.querySelectorAll('.admin-prod-input').forEach(function (inp) {
+      inp.addEventListener('change', function () {
+        const idx = Number(inp.getAttribute('data-idx'));
+        const field = inp.getAttribute('data-field');
+        if (!storeProducts[idx]) return;
+        storeProducts[idx][field] = field === 'price' ? Number(inp.value) : inp.value;
+      });
+    });
+
+    container.querySelectorAll('.admin-avail-btn').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        const idx = Number(btn.getAttribute('data-idx'));
+        if (!storeProducts[idx]) return;
+        storeProducts[idx].available = storeProducts[idx].available === false ? true : false;
+        renderAdminProductsList();
+      });
+    });
+
+    container.querySelectorAll('.admin-del-btn').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        const idx = Number(btn.getAttribute('data-idx'));
+        storeProducts.splice(idx, 1);
+        renderAdminProductsList();
+      });
+    });
+  }
+
+  function adminAddProduct() {
+    const name = document.getElementById('new-prod-name').value.trim();
+    const category = document.getElementById('new-prod-category').value;
+    const price = Number(document.getElementById('new-prod-price').value);
+    const desc = document.getElementById('new-prod-desc').value.trim();
+
+    if (!name || !price || price <= 0) {
+      alert('يرجى إدخال اسم المنتج والسعر بالليرة التركية.');
+      return;
+    }
+
+    const categoryMap = {
+      soil: { label: 'التربة والخلطات', icon: '🪴' },
+      fertilizer: { label: 'الأسمدة والمغذيات', icon: '🧪' },
+      pesticide: { label: 'المبيدات والوقاية', icon: '🛡️' }
+    };
+
+    const info = categoryMap[category] || categoryMap.soil;
+    storeProducts.push({
+      id: Date.now(),
+      category: category,
+      categoryName: info.label,
+      name: name,
+      desc: desc || 'منتج أصلي من متجر بيت نبات للعناية بالنباتات المنزلية.',
+      price: price,
+      icon: info.icon,
+      available: true
+    });
+
+    document.getElementById('new-prod-name').value = '';
+    document.getElementById('new-prod-price').value = '';
+    document.getElementById('new-prod-desc').value = '';
+    renderAdminProductsList();
+  }
+
+  async function saveAdminChanges() {
+    const newWhatsapp = document.getElementById('admin-whatsapp-input').value.trim().replace(/[^0-9]/g, '');
+    const newApiKey = document.getElementById('admin-apikey-input').value.trim();
+    const newFirebase = document.getElementById('admin-firebase-input').value.trim();
+    const newPin = document.getElementById('admin-newpin-input').value.trim();
+
+    if (newWhatsapp) appConfig.whatsapp = newWhatsapp;
+    appConfig.apiKey = newApiKey;
+    appConfig.firebaseUrl = newFirebase;
+    if (newPin) appConfig.adminPin = newPin;
+
+    try {
+      localStorage.setItem('ph_admin_config_v1', JSON.stringify(appConfig));
+      localStorage.setItem('ph_store_products_v1', JSON.stringify(storeProducts));
+    } catch (e) {}
+
+    if (appConfig.firebaseUrl && appConfig.firebaseUrl.indexOf('http') === 0) {
+      try {
+        const cleanUrl = appConfig.firebaseUrl.replace(/\/$/, '') + '/plant_house_store.json';
+        await fetch(cleanUrl, {
+          method: 'PUT',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            whatsapp: appConfig.whatsapp,
+            products: storeProducts,
+            updatedAt: new Date().toISOString()
+          })
+        });
+      } catch (err) {
+        alert('تم الحفظ على هاتفك، لكن تعذر الإرسال للسحابة. تأكد من رابط Firebase.');
+      }
+    }
+
+    cart = cart.filter(function (item) {
+      const latest = storeProducts.find(function (p) { return p.id === item.id; });
+      return latest && latest.available !== false;
+    });
+
+    renderStoreProducts(currentStoreFilter);
+    updateCartUI();
+    document.getElementById('admin-room-modal').classList.add('hidden');
+    alert('✅ تم حفظ التعديلات وتحديث المتجر بنجاح!');
+  }
+
+  async function loadAppData() {
+    try {
+      const savedConfig = localStorage.getItem('ph_admin_config_v1');
+      if (savedConfig) {
+        appConfig = Object.assign({}, DEFAULT_CONFIG, JSON.parse(savedConfig));
+      }
+      const savedProducts = localStorage.getItem('ph_store_products_v1');
+      if (savedProducts) {
+        const parsedProds = JSON.parse(savedProducts);
+        if (Array.isArray(parsedProds) && parsedProds.length > 0) {
+          storeProducts = parsedProds;
+        }
+      }
+    } catch (e) {}
+
+    if (appConfig.firebaseUrl && appConfig.firebaseUrl.indexOf('http') === 0) {
+      try {
+        const cleanUrl = appConfig.firebaseUrl.replace(/\/$/, '') + '/plant_house_store.json';
+        const res = await fetch(cleanUrl);
+        if (res.ok) {
+          const cloudData = await res.json();
+          if (cloudData) {
+            if (cloudData.whatsapp) appConfig.whatsapp = cloudData.whatsapp;
+            if (Array.isArray(cloudData.products) && cloudData.products.length > 0) {
+              storeProducts = cloudData.products;
+              try {
+                localStorage.setItem('ph_store_products_v1', JSON.stringify(storeProducts));
+              } catch (e) {}
+            }
+          }
+        }
+      } catch (err) {}
+    }
+
+    renderStoreProducts(currentStoreFilter);
+    updateCartUI();
+  }
+
+  function bindEvents() {
+    document.querySelectorAll('.nav-btn').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        switchTab(btn.getAttribute('data-tab'));
+      });
+    });
+
+    document.querySelectorAll('.store-filter-btn').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        filterStore(btn.getAttribute('data-filter'));
+      });
+    });
+
+    document.querySelectorAll('.sample-diag-btn').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        runSampleDiagnosis(btn.getAttribute('data-section'), btn.getAttribute('data-sample'));
+      });
+    });
+
+    document.querySelectorAll('input[type="file"][data-section]').forEach(function (input) {
+      input.addEventListener('change', function (e) {
+        handleImageUpload(e, input.getAttribute('data-section'));
+      });
+    });
+
+    document.getElementById('brand-logo-trigger').addEventListener('click', handleLogoTap);
+    document.getElementById('open-cart-btn').addEventListener('click', openCartModal);
+    document.getElementById('close-cart-btn').addEventListener('click', closeCartModal);
+    document.getElementById('checkout-whatsapp-btn').addEventListener('click', checkoutWhatsApp);
+
+    document.getElementById('close-pin-btn').addEventListener('click', function () {
+      document.getElementById('admin-pin-modal').classList.add('hidden');
+    });
+    document.getElementById('verify-pin-btn').addEventListener('click', verifyAdminPin);
+    document.getElementById('close-admin-btn').addEventListener('click', function () {
+      document.getElementById('admin-room-modal').classList.add('hidden');
+    });
+    document.getElementById('admin-add-prod-btn').addEventListener('click', adminAddProduct);
+    document.getElementById('save-admin-btn').addEventListener('click', saveAdminChanges);
+  }
+
+  document.addEventListener('DOMContentLoaded', function () {
+    bindEvents();
     loadAppData();
   });
+})();
 </script>
 
 </body>
