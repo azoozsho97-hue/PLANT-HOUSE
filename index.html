@@ -1,0 +1,776 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#1B4332" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="بيت نبات" />
+  <title>بيت نبات | PLANT HOUSE</title>
+
+  <!-- Google Fonts: Cairo -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Cairo', 'sans-serif'],
+          },
+          colors: {
+            forest: {
+              900: '#1B4332',
+              800: '#2D6A4F',
+              700: '#40916C',
+              600: '#52B788',
+              100: '#D8F3DC',
+              50: '#F2F8F4',
+            },
+            sand: {
+              50: '#F7F9F7',
+              100: '#EDF2EE',
+              200: '#DCE6DF',
+            },
+            terracotta: {
+              500: '#D97736',
+              600: '#C06022',
+              100: '#FDECE2',
+            }
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+    body {
+      font-family: 'Cairo', sans-serif;
+      background-color: #E8EFEA;
+      color: #1B4332;
+      margin: 0;
+      padding: 0;
+    }
+    .app-container {
+      max-width: 480px;
+      margin: 0 auto;
+      min-height: 100vh;
+      background-color: #F7F9F7;
+      position: relative;
+      padding-bottom: 92px;
+      box-shadow: 0 0 30px rgba(27, 67, 50, 0.08);
+    }
+    .tab-page {
+      display: none;
+      animation: fadeIn 0.25s ease-in-out;
+    }
+    .tab-page.active {
+      display: block;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+  </style>
+</head>
+<body>
+
+<div class="app-container">
+
+  <!-- الهيدر العلوي -->
+  <header class="sticky top-0 z-30 bg-forest-900 text-white px-5 py-4 rounded-b-3xl shadow-md">
+    <div class="flex items-center justify-between">
+      <div class="flex items-center gap-3">
+        <div class="w-11 h-11 rounded-2xl bg-forest-700 flex items-center justify-center text-2xl shadow-inner border border-forest-600">
+          🌿
+        </div>
+        <div>
+          <h1 class="text-lg font-extrabold leading-tight tracking-wide">بيت نبات</h1>
+          <p class="text-[11px] text-forest-100 font-semibold tracking-widest uppercase">PLANT HOUSE AI</p>
+        </div>
+      </div>
+
+      <button type="button" onclick="openCartModal()" class="relative bg-forest-800 hover:bg-forest-700 transition px-3.5 py-2 rounded-2xl flex items-center gap-2 border border-forest-700">
+        <span class="text-lg">🛒</span>
+        <span class="text-xs font-bold">السلة</span>
+        <span id="cart-badge" class="bg-terracotta-500 text-white text-[11px] font-extrabold w-5 h-5 rounded-full flex items-center justify-center">0</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- ========================================================= -->
+  <!-- الطبقة الأولى: النباتات الاستوائية -->
+  <!-- ========================================================= -->
+  <main id="page-tropical" class="tab-page active px-4 pt-5">
+    <div class="bg-gradient-to-l from-forest-800 to-forest-900 text-white p-5 rounded-3xl shadow-sm mb-5 relative overflow-hidden">
+      <div class="relative z-10">
+        <span class="inline-block bg-forest-700 text-forest-100 text-[11px] font-bold px-3 py-1 rounded-full mb-2">
+          الطبقة الأولى • تشخيص ذكي
+        </span>
+        <h2 class="text-xl font-extrabold mb-1">النباتات الاستوائية</h2>
+        <p class="text-xs text-forest-100 leading-relaxed">
+          مونستيرا، بوتس، فيكس، دفنباخيا، كالاثيا... صوّر الورقة أو التربة وسيقوم الذكاء الاصطناعي بتحديد المشكلة وخطة العلاج فوراً.
+        </p>
+      </div>
+      <div class="absolute -left-4 -bottom-4 text-7xl opacity-15 select-none">🌴</div>
+    </div>
+
+    <!-- أزرار التقاط الصورة أو السحب من الاستوديو -->
+    <div class="bg-white p-4 rounded-3xl border border-sand-200 shadow-sm mb-5">
+      <p class="text-sm font-bold text-forest-900 mb-3 text-center">ارفع صورة النبات الاستوائي للفحص</p>
+
+      <div class="grid grid-cols-2 gap-3 mb-3">
+        <label class="cursor-pointer bg-forest-900 hover:bg-forest-800 active:scale-95 transition text-white rounded-2xl p-3.5 flex flex-col items-center justify-center gap-1.5 shadow-sm">
+          <span class="text-2xl">📷</span>
+          <span class="text-xs font-bold">الكاميرا مباشرة</span>
+          <input type="file" accept="image/*" capture="environment" class="hidden" onchange="handleImageUpload(event, 'tropical')" />
+        </label>
+
+        <label class="cursor-pointer bg-forest-50 hover:bg-forest-100 active:scale-95 transition text-forest-900 border border-forest-600/30 rounded-2xl p-3.5 flex flex-col items-center justify-center gap-1.5">
+          <span class="text-2xl">🖼️</span>
+          <span class="text-xs font-bold">من الاستوديو</span>
+          <input type="file" accept="image/*" class="hidden" onchange="handleImageUpload(event, 'tropical')" />
+        </label>
+      </div>
+
+      <!-- حالات تجريبية سريعة -->
+      <div class="pt-2 border-t border-sand-100">
+        <p class="text-[11px] text-gray-500 font-semibold mb-2">أو جرّب تشخيصاً سريعاً لحالة شائعة:</p>
+        <div class="flex gap-2 overflow-x-auto no-scrollbar pb-1">
+          <button type="button" onclick="runSampleDiagnosis('tropical', 'yellow_leaves')" class="shrink-0 bg-sand-100 hover:bg-forest-100 text-forest-900 text-[11px] font-bold px-3 py-1.5 rounded-xl transition">
+            🍂 اصفرار أوراق البوتس
+          </button>
+          <button type="button" onclick="runSampleDiagnosis('tropical', 'brown_tips')" class="shrink-0 bg-sand-100 hover:bg-forest-100 text-forest-900 text-[11px] font-bold px-3 py-1.5 rounded-xl transition">
+            🔥 احتراق أطراف المونستيرا
+          </button>
+          <button type="button" onclick="runSampleDiagnosis('tropical', 'spider_mites')" class="shrink-0 bg-sand-100 hover:bg-forest-100 text-forest-900 text-[11px] font-bold px-3 py-1.5 rounded-xl transition">
+            🕷️ خيوط وعنكبوت أحمر
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- معاينة الصورة ونتيجة الذكاء الاصطناعي -->
+    <div id="result-box-tropical" class="hidden bg-white p-4 rounded-3xl border border-forest-600/30 shadow-md mb-5">
+      <div class="relative mb-3">
+        <img id="preview-img-tropical" src="" alt="صورة النبات" class="w-full h-52 object-cover rounded-2xl border border-sand-200" />
+        <span class="absolute top-2.5 right-2.5 bg-forest-900/90 text-white text-[11px] font-bold px-3 py-1 rounded-full">
+          قسم النباتات الاستوائية
+        </span>
+      </div>
+
+      <div id="loading-tropical" class="hidden py-6 text-center">
+        <div class="inline-block w-8 h-8 border-4 border-forest-600 border-t-transparent rounded-full animate-spin mb-2"></div>
+        <p class="text-sm font-bold text-forest-900">جاري فحص الورقة والتربة بالذكاء الاصطناعي...</p>
+      </div>
+
+      <div id="diagnosis-content-tropical" class="space-y-3"></div>
+    </div>
+  </main>
+
+  <!-- ========================================================= -->
+  <!-- الطبقة الثانية: الصباريات والعصاريات -->
+  <!-- ========================================================= -->
+  <main id="page-succulents" class="tab-page px-4 pt-5">
+    <div class="bg-gradient-to-l from-terracotta-600 to-terracotta-500 text-white p-5 rounded-3xl shadow-sm mb-5 relative overflow-hidden">
+      <div class="relative z-10">
+        <span class="inline-block bg-black/20 text-white text-[11px] font-bold px-3 py-1 rounded-full mb-2">
+          الطبقة الثانية • عناية خاصة
+        </span>
+        <h2 class="text-xl font-extrabold mb-1">الصباريات والعصاريات</h2>
+        <p class="text-xs text-orange-50 leading-relaxed">
+          ألوفيرا، إيشيفيريا، هاورثيا، صبار الكرة الذهبية... كشف تعفن الجذور، تجعد الأوراق، نقص الإضاءة، والبق الدقيقي.
+        </p>
+      </div>
+      <div class="absolute -left-4 -bottom-4 text-7xl opacity-20 select-none">🌵</div>
+    </div>
+
+    <!-- أزرار التقاط الصورة أو السحب من الاستوديو -->
+    <div class="bg-white p-4 rounded-3xl border border-sand-200 shadow-sm mb-5">
+      <p class="text-sm font-bold text-forest-900 mb-3 text-center">ارفع صورة الصبار أو العصارية للفحص</p>
+
+      <div class="grid grid-cols-2 gap-3 mb-3">
+        <label class="cursor-pointer bg-terracotta-500 hover:bg-terracotta-600 active:scale-95 transition text-white rounded-2xl p-3.5 flex flex-col items-center justify-center gap-1.5 shadow-sm">
+          <span class="text-2xl">📷</span>
+          <span class="text-xs font-bold">الكاميرا مباشرة</span>
+          <input type="file" accept="image/*" capture="environment" class="hidden" onchange="handleImageUpload(event, 'succulents')" />
+        </label>
+
+        <label class="cursor-pointer bg-terracotta-100 hover:bg-orange-200/70 active:scale-95 transition text-terracotta-600 border border-terracotta-500/30 rounded-2xl p-3.5 flex flex-col items-center justify-center gap-1.5">
+          <span class="text-2xl">🖼️</span>
+          <span class="text-xs font-bold">من الاستوديو</span>
+          <input type="file" accept="image/*" class="hidden" onchange="handleImageUpload(event, 'succulents')" />
+        </label>
+      </div>
+
+      <!-- حالات تجريبية سريعة -->
+      <div class="pt-2 border-t border-sand-100">
+        <p class="text-[11px] text-gray-500 font-semibold mb-2">أو جرّب تشخيصاً سريعاً لحالة شائعة:</p>
+        <div class="flex gap-2 overflow-x-auto no-scrollbar pb-1">
+          <button type="button" onclick="runSampleDiagnosis('succulents', 'root_rot')" class="shrink-0 bg-sand-100 hover:bg-terracotta-100 text-forest-900 text-[11px] font-bold px-3 py-1.5 rounded-xl transition">
+            💧 طراوة وتعفن القاعدة
+          </button>
+          <button type="button" onclick="runSampleDiagnosis('succulents', 'wrinkled')" class="shrink-0 bg-sand-100 hover:bg-terracotta-100 text-forest-900 text-[11px] font-bold px-3 py-1.5 rounded-xl transition">
+            🥀 تجعد وانكماش الأوراق
+          </button>
+          <button type="button" onclick="runSampleDiagnosis('succulents', 'mealybugs')" class="shrink-0 bg-sand-100 hover:bg-terracotta-100 text-forest-900 text-[11px] font-bold px-3 py-1.5 rounded-xl transition">
+            🤍 قطن أبيض (بق دقيقي)
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- معاينة الصورة ونتيجة الذكاء الاصطناعي -->
+    <div id="result-box-succulents" class="hidden bg-white p-4 rounded-3xl border border-terracotta-500/30 shadow-md mb-5">
+      <div class="relative mb-3">
+        <img id="preview-img-succulents" src="" alt="صورة الصبار" class="w-full h-52 object-cover rounded-2xl border border-sand-200" />
+        <span class="absolute top-2.5 right-2.5 bg-terracotta-600/90 text-white text-[11px] font-bold px-3 py-1 rounded-full">
+          قسم الصباريات والعصاريات
+        </span>
+      </div>
+
+      <div id="loading-succulents" class="hidden py-6 text-center">
+        <div class="inline-block w-8 h-8 border-4 border-terracotta-500 border-t-transparent rounded-full animate-spin mb-2"></div>
+        <p class="text-sm font-bold text-forest-900">جاري تحليل العصارية بالذكاء الاصطناعي...</p>
+      </div>
+
+      <div id="diagnosis-content-succulents" class="space-y-3"></div>
+    </div>
+  </main>
+
+  <!-- ========================================================= -->
+  <!-- الطبقة الثالثة: متجر بيت نبات (تربة - سماد - مبيدات) -->
+  <!-- ========================================================= -->
+  <main id="page-store" class="tab-page px-4 pt-5">
+    <div class="bg-forest-900 text-white p-5 rounded-3xl shadow-sm mb-4 relative overflow-hidden">
+      <div class="relative z-10">
+        <span class="inline-block bg-terracotta-500 text-white text-[11px] font-bold px-3 py-1 rounded-full mb-2">
+          الطبقة الثالثة • متجر بيت نبات
+        </span>
+        <h2 class="text-xl font-extrabold mb-1">مستلزمات العناية الأصلية</h2>
+        <p class="text-xs text-forest-100 leading-relaxed">
+          خلطات تربة مدروسة، أسمدة متوازنة، ومبيدات حشرية آمنة للنباتات المنزلية — الأسعار بالليرة التركية (₺).
+        </p>
+      </div>
+      <div class="absolute -left-3 -bottom-3 text-7xl opacity-15 select-none">🛍️</div>
+    </div>
+
+    <!-- أزرار تصنيف المتجر -->
+    <div class="flex gap-2 overflow-x-auto no-scrollbar mb-4 pb-1">
+      <button type="button" onclick="filterStore('all')" id="filter-all" class="store-filter-btn bg-forest-900 text-white text-xs font-bold px-4 py-2 rounded-2xl shrink-0 transition">
+        الكل
+      </button>
+      <button type="button" onclick="filterStore('soil')" id="filter-soil" class="store-filter-btn bg-white text-forest-900 border border-sand-200 text-xs font-bold px-4 py-2 rounded-2xl shrink-0 transition">
+        🪴 التربة والخلطات
+      </button>
+      <button type="button" onclick="filterStore('fertilizer')" id="filter-fertilizer" class="store-filter-btn bg-white text-forest-900 border border-sand-200 text-xs font-bold px-4 py-2 rounded-2xl shrink-0 transition">
+        🧪 الأسمدة والمغذيات
+      </button>
+      <button type="button" onclick="filterStore('pesticide')" id="filter-pesticide" class="store-filter-btn bg-white text-forest-900 border border-sand-200 text-xs font-bold px-4 py-2 rounded-2xl shrink-0 transition">
+        🛡️ المبيدات والوقاية
+      </button>
+    </div>
+
+    <!-- شبكة المنتجات -->
+    <div id="store-products-grid" class="grid grid-cols-1 gap-3.5 pb-4"></div>
+  </main>
+
+  <!-- ========================================================= -->
+  <!-- شريط التنقل السفلي (الطبقات الثلاث) -->
+  <!-- ========================================================= -->
+  <nav class="fixed bottom-0 left-0 right-0 max-w-[480px] mx-auto bg-white/95 backdrop-blur-md border-t border-sand-200 px-3 py-2 z-40 shadow-[0_-4px_20px_rgba(0,0,0,0.05)]">
+    <div class="grid grid-cols-3 gap-2">
+      <button type="button" id="nav-tropical" onclick="switchTab('tropical')" class="nav-btn active flex flex-col items-center justify-center py-2 px-1 rounded-2xl bg-forest-100 text-forest-900 transition">
+        <span class="text-xl mb-0.5">🌿</span>
+        <span class="text-[11px] font-extrabold">النباتات الاستوائية</span>
+      </button>
+
+      <button type="button" id="nav-succulents" onclick="switchTab('succulents')" class="nav-btn flex flex-col items-center justify-center py-2 px-1 rounded-2xl text-gray-500 hover:bg-sand-100 transition">
+        <span class="text-xl mb-0.5">🌵</span>
+        <span class="text-[11px] font-bold">الصباريات</span>
+      </button>
+
+      <button type="button" id="nav-store" onclick="switchTab('store')" class="nav-btn flex flex-col items-center justify-center py-2 px-1 rounded-2xl text-gray-500 hover:bg-sand-100 transition">
+        <span class="text-xl mb-0.5">🛍️</span>
+        <span class="text-[11px] font-bold">متجر بيت نبات</span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- ========================================================= -->
+  <!-- نافذة سلة المشتريات (Modal) -->
+  <!-- ========================================================= -->
+  <div id="cart-modal" class="hidden fixed inset-0 z-50 bg-black/50 backdrop-blur-xs flex items-end justify-center">
+    <div class="bg-white w-full max-w-[480px] rounded-t-3xl p-5 max-h-[85vh] flex flex-col shadow-2xl">
+      <div class="flex items-center justify-between pb-3 border-b border-sand-200">
+        <h3 class="text-lg font-extrabold text-forest-900">🛒 سلة مشتريات بيت نبات</h3>
+        <button type="button" onclick="closeCartModal()" class="w-8 h-8 rounded-full bg-sand-100 text-gray-600 font-bold flex items-center justify-center">✕</button>
+      </div>
+
+      <div id="cart-items-list" class="py-4 overflow-y-auto flex-1 space-y-3"></div>
+
+      <div class="pt-3 border-t border-sand-200">
+        <div class="flex items-center justify-between mb-3">
+          <span class="text-sm font-bold text-gray-600">الإجمالي الكلي:</span>
+          <span id="cart-total-price" class="text-xl font-extrabold text-forest-900">0 ₺</span>
+        </div>
+
+        <button type="button" onclick="checkoutWhatsApp()" class="w-full bg-forest-900 hover:bg-forest-800 text-white font-extrabold py-3.5 rounded-2xl shadow-md transition flex items-center justify-center gap-2">
+          <span>📲 إتمام الطلب عبر واتساب</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<script>
+  // مفتاح Gemini API (ضعه هنا لاحقاً لتفعيل التحليل المباشر للصور الجديدة)
+  const apiKey = "";
+
+  // بيانات منتجات متجر بيت نبات بالليرة التركية (₺)
+  const storeProducts = [
+    {
+      id: 1,
+      category: 'soil',
+      categoryName: 'التربة والخلطات',
+      name: 'خلطة بيت نبات الاستوائية الخاصة (5 لتر)',
+      desc: 'بيتموس ألماني + بيرلايت + لحاء الصنوبر + ألياف جوز الهند لتهوية مثالية ومنع تعفن الجذور.',
+      price: 185,
+      icon: '🪴'
+    },
+    {
+      id: 2,
+      category: 'soil',
+      categoryName: 'التربة والخلطات',
+      name: 'تربة الصباريات والعصاريات سريعة التصريف (3 لتر)',
+      desc: 'مزيج رملي بركاني مع أحجار الليكا والبيرلايت لمنع احتباس الماء حول الجذور.',
+      price: 145,
+      icon: '🏜️'
+    },
+    {
+      id: 3,
+      category: 'fertilizer',
+      categoryName: 'الأسمدة والمغذيات',
+      name: 'سماد NPK 20-20-20 متوازن + عناصر صغرى (250 غرام)',
+      desc: 'لتنشيط النمو الخضري وتقوية الأوراق والجذور لجميع النباتات الداخلية.',
+      price: 120,
+      icon: '🧪'
+    },
+    {
+      id: 4,
+      category: 'fertilizer',
+      categoryName: 'الأسمدة والمغذيات',
+      name: 'شيلات الحديد المخلب لعلاج اصفرار الأوراق (100 غرام)',
+      desc: 'يعيد اللون الأخضر الداكن للأوراق الشاحبة ويعالج نقص الحديد بسرعة.',
+      price: 95,
+      icon: '🌿'
+    },
+    {
+      id: 5,
+      category: 'pesticide',
+      categoryName: 'المبيدات والوقاية',
+      name: 'زيت النيم العضوي المركز للنباتات المنزلية (250 مل)',
+      desc: 'مكافحة طبيعية وآمنة داخل المنزل ضد البق الدقيقي، المن، والعنكبوت الأحمر.',
+      price: 160,
+      icon: '🛡️'
+    },
+    {
+      id: 6,
+      category: 'pesticide',
+      categoryName: 'المبيدات والوقاية',
+      name: 'مبيد حشري جهازي متخصص للبق الدقيقي والتربس (100 مل)',
+      desc: 'يقضي على الإصابات العنيدة في الصباريات والنباتات الاستوائية من أول رشتين.',
+      price: 175,
+      icon: '🧴'
+    }
+  ];
+
+  let cart = [];
+
+  // =========================================================
+  // 1. دالة التنقل بين الطبقات الثلاث (الصفحات)
+  // =========================================================
+  function switchTab(tabName) {
+    // إخفاء جميع الصفحات
+    document.querySelectorAll('.tab-page').forEach(page => {
+      page.classList.remove('active');
+    });
+
+    // إظهار الصفحة المطلوبة
+    const targetPage = document.getElementById('page-' + tabName);
+    if (targetPage) {
+      targetPage.classList.add('active');
+    }
+
+    // تحديث أزرار شريط التنقل السفلي
+    document.querySelectorAll('.nav-btn').forEach(btn => {
+      btn.classList.remove('active', 'bg-forest-100', 'bg-terracotta-100', 'text-forest-900', 'text-terracotta-600');
+      btn.classList.add('text-gray-500');
+    });
+
+    const activeBtn = document.getElementById('nav-' + tabName);
+    if (activeBtn) {
+      activeBtn.classList.remove('text-gray-500');
+      activeBtn.classList.add('active');
+      if (tabName === 'succulents') {
+        activeBtn.classList.add('bg-terracotta-100', 'text-terracotta-600');
+      } else {
+        activeBtn.classList.add('bg-forest-100', 'text-forest-900');
+      }
+    }
+
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  // =========================================================
+  // 2. التشخيص التجريبي السريع + رفع الصور
+  // =========================================================
+  const sampleCases = {
+    yellow_leaves: {
+      img: 'https://images.unsplash.com/photo-1597055181300-b3633f207519?auto=format&fit=crop&w=800&q=80',
+      plant: 'بوتس ذهبي (Epipremnum aureum)',
+      issue: 'زيادة الري وضعف تصريف التربة',
+      steps: [
+        'أوقف الري فوراً حتى تجف التربة بعمق 4 سم.',
+        'قص الأوراق الصفراء بالكامل من القاعدة بمقص معقم.',
+        'استبدل التربة بخلطة جيدة التهوية لمنع اختناق الجذور.'
+      ],
+      recommendedCategory: 'soil',
+      recommendedText: 'تسوق خلطة التربة الاستوائية من المتجر'
+    },
+    brown_tips: {
+      img: 'https://images.unsplash.com/photo-1614594975525-e45190c55d0b?auto=format&fit=crop&w=800&q=80',
+      plant: 'مونستيرا ديليسيوزا (Monstera)',
+      issue: 'انخفاض الرطوبة الجوية أو تراكم الأملاح',
+      steps: [
+        'استخدم ماءً مفلترًا أو مركوناً لمدة 24 ساعة في الري.',
+        'ارفع الرطوبة حول النبات بوضع صينية حصى مبللة أسفل الأصيص.',
+        'سمّد بجرعة مخففة من NPK المتوازن مرة كل أسبوعين.'
+      ],
+      recommendedCategory: 'fertilizer',
+      recommendedText: 'تسوق الأسمدة المتوازنة من المتجر'
+    },
+    spider_mites: {
+      img: 'https://images.unsplash.com/photo-1509423350716-97f9360b4e09?auto=format&fit=crop&w=800&q=80',
+      plant: 'نبات داخلي استوائي',
+      issue: 'إصابة بالعنكبوت الأحمر (حلم الغبار)',
+      steps: [
+        'اعزل النبات فوراً عن باقي النباتات المنزلية.',
+        'امسح سطح الأوراق وأسفلها بقطعة قماش مبللة.',
+        'رش زيت النيم العضوي مرتين أسبوعياً لمدة أسبوعين.'
+      ],
+      recommendedCategory: 'pesticide',
+      recommendedText: 'تسوق زيت النيم والمبيدات من المتجر'
+    },
+    root_rot: {
+      img: 'https://images.unsplash.com/photo-1459411552884-841db9b3cc2a?auto=format&fit=crop&w=800&q=80',
+      plant: 'عصارية إيشيفيريا (Echeveria)',
+      issue: 'بداية تعفن الجذور بسبب الري المتكرر',
+      steps: [
+        'أخرج النبات من الأصيص وأزل التربة الرطبة فوراً.',
+        'اقطع أي جذور سوداء أو طرية واترك النبات يجف في الظل يومين.',
+        'أعد زراعته في تربة صباريات جافة سريعة التصريف.'
+      ],
+      recommendedCategory: 'soil',
+      recommendedText: 'تسوق تربة الصباريات من المتجر'
+    },
+    wrinkled: {
+      img: 'https://images.unsplash.com/photo-1520302630591-fd1c66edc19d?auto=format&fit=crop&w=800&q=80',
+      plant: 'ألوفيرا / عصارية منزلية',
+      issue: 'عطش شديد وجفاف المخزون المائي بالأوراق',
+      steps: [
+        'قم بري النبات رياًّ غزيراً حتى يخرج الماء من فتحات التصريف.',
+        'تأكد من عدم تعرضه لشمس الظهيرة الحارقة مباشرة.',
+        'ستمتلئ الأوراق وتعود لصلابتها خلال 48 ساعة.'
+      ],
+      recommendedCategory: 'fertilizer',
+      recommendedText: 'تسوق مقويات الجذور من المتجر'
+    },
+    mealybugs: {
+      img: 'https://images.unsplash.com/photo-1485955900006-10f4d324d411?auto=format&fit=crop&w=800&q=80',
+      plant: 'صبار منزلي',
+      issue: 'إصابة حشرية بالبق الدقيقي',
+      steps: [
+        'أزل التجمعات القطنية بعود قطن مبلل بالكحول الطبي.',
+        'رش النبات بمبيد جهازي أو زيت النيم في المساء بعيداً عن الشمس.',
+        'كرر الرش بعد 7 أيام للقضاء على البيوض الجديدة.'
+      ],
+      recommendedCategory: 'pesticide',
+      recommendedText: 'تسوق مبيد البق الدقيقي من المتجر'
+    }
+  };
+
+  function runSampleDiagnosis(section, caseKey) {
+    const data = sampleCases[caseKey];
+    if (!data) return;
+
+    const resultBox = document.getElementById('result-box-' + section);
+    const previewImg = document.getElementById('preview-img-' + section);
+    const loadingEl = document.getElementById('loading-' + section);
+    const contentEl = document.getElementById('diagnosis-content-' + section);
+
+    resultBox.classList.remove('hidden');
+    previewImg.src = data.img;
+    contentEl.innerHTML = '';
+    loadingEl.classList.remove('hidden');
+
+    setTimeout(() => {
+      loadingEl.classList.add('hidden');
+      renderDiagnosisCard(contentEl, data);
+    }, 650);
+  }
+
+  function handleImageUpload(event, section) {
+    const file = event.target.files[0];
+    if (!file) return;
+
+    const reader = new FileReader();
+    reader.onload = async function (e) {
+      const base64DataUrl = e.target.result;
+      const resultBox = document.getElementById('result-box-' + section);
+      const previewImg = document.getElementById('preview-img-' + section);
+      const loadingEl = document.getElementById('loading-' + section);
+      const contentEl = document.getElementById('diagnosis-content-' + section);
+
+      resultBox.classList.remove('hidden');
+      previewImg.src = base64DataUrl;
+      contentEl.innerHTML = '';
+      loadingEl.classList.remove('hidden');
+
+      if (!apiKey) {
+        setTimeout(() => {
+          loadingEl.classList.add('hidden');
+          renderDiagnosisCard(contentEl, {
+            plant: section === 'tropical' ? 'نبات استوائي (تم استلام الصورة بنجاح)' : 'صبار / عصارية (تم استلام الصورة بنجاح)',
+            issue: 'فحص أولي جاهز — أضف مفتاح Gemini API لتفعيل التحليل الحي التلقائي',
+            steps: [
+              'تأكد من فحص رطوبة التربة على عمق 3 سم قبل الري القادم.',
+              'وفّر إضاءة ساطعة غير مباشرة بعيداً عن التيارات الهوائية.',
+              'استخدم سماداً متوازناً أو تربة جيدة التصريف من متجر بيت نبات.'
+            ],
+            recommendedCategory: 'all',
+            recommendedText: 'تصفح منتجات العناية في متجر بيت نبات'
+          });
+        }, 800);
+        return;
+      }
+
+      try {
+        const base64Clean = base64DataUrl.split(',')[1];
+        const prompt = `أنت خبير زراعي في تطبيق بيت نبات. حلل صورة هذا النبات (${section === 'tropical' ? 'نبات استوائي' : 'صبار أو عصارية'}) وأجب بصيغة JSON فقط بالحقول التالية:
+        {"plant": "اسم النبات", "issue": "المشكلة الظاهرة باختصار", "steps": ["خطوة 1", "خطوة 2", "خطوة 3"], "recommendedCategory": "soil أو fertilizer أو pesticide"}`;
+
+        const response = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${apiKey}`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            contents: [{
+              parts: [
+                { text: prompt },
+                { inline_data: { mime_type: file.type, data: base64Clean } }
+              ]
+            }]
+          })
+        });
+
+        const json = await response.json();
+        const rawText = json.candidates[0].content.parts[0].text.replace(/```json|```/g, '').trim();
+        const parsed = JSON.parse(rawText);
+        parsed.recommendedText = 'عرض المنتجات المناسبة في متجر بيت نبات';
+
+        loadingEl.classList.add('hidden');
+        renderDiagnosisCard(contentEl, parsed);
+      } catch (err) {
+        loadingEl.classList.add('hidden');
+        contentEl.innerHTML = `<div class="p-3 rounded-2xl bg-red-50 text-red-700 text-xs font-bold">تعذر الاتصال بالخادم حالياً، يرجى التأكد من مفتاح API أو الاتصال بالإنترنت.</div>`;
+      }
+    };
+    reader.readAsDataURL(file);
+  }
+
+  function renderDiagnosisCard(container, data) {
+    const stepsHtml = data.steps.map((step, idx) => `
+      <li class="flex items-start gap-2 text-xs text-gray-700 leading-relaxed">
+        <span class="bg-forest-100 text-forest-900 font-extrabold w-5 h-5 rounded-full flex items-center justify-center shrink-0 mt-0.5">${idx + 1}</span>
+        <span>${step}</span>
+      </li>
+    `).join('');
+
+    container.innerHTML = `
+      <div class="bg-forest-50 p-3.5 rounded-2xl border border-forest-600/20">
+        <p class="text-[11px] text-forest-700 font-bold">النبات المتوقع:</p>
+        <h3 class="text-base font-extrabold text-forest-900 mb-2">${data.plant}</h3>
+        <p class="text-[11px] text-terracotta-600 font-bold">التشخيص:</p>
+        <p class="text-xs font-bold text-gray-800">${data.issue}</p>
+      </div>
+
+      <div>
+        <h4 class="text-xs font-extrabold text-forest-900 mb-2">خطة العلاج الفورية:</h4>
+        <ul class="space-y-2">${stepsHtml}</ul>
+      </div>
+
+      <button type="button" onclick="goToStoreCategory('${data.recommendedCategory}')" class="w-full bg-forest-900 hover:bg-forest-800 text-white text-xs font-extrabold py-3 rounded-2xl transition flex items-center justify-center gap-2 shadow-sm">
+        <span>🛍️ ${data.recommendedText || 'انتقل إلى متجر بيت نبات'}</span>
+      </button>
+    `;
+  }
+
+  function goToStoreCategory(category) {
+    switchTab('store');
+    filterStore(category || 'all');
+  }
+
+  // =========================================================
+  // 3. إدارة المتجر والسلة بالليرة التركية (₺)
+  // =========================================================
+  function renderStoreProducts(category = 'all') {
+    const grid = document.getElementById('store-products-grid');
+    if (!grid) return;
+
+    const filtered = category === 'all'
+      ? storeProducts
+      : storeProducts.filter(p => p.category === category);
+
+    grid.innerHTML = filtered.map(product => `
+      <div class="bg-white p-4 rounded-3xl border border-sand-200 shadow-sm flex items-start gap-3.5">
+        <div class="w-14 h-14 rounded-2xl bg-forest-50 border border-forest-100 flex items-center justify-center text-3xl shrink-0">
+          ${product.icon}
+        </div>
+        <div class="flex-1">
+          <span class="inline-block text-[10px] font-bold text-forest-700 bg-forest-50 px-2.5 py-0.5 rounded-full mb-1">
+            ${product.categoryName}
+          </span>
+          <h3 class="text-sm font-extrabold text-forest-900 leading-snug mb-1">${product.name}</h3>
+          <p class="text-[11px] text-gray-500 leading-relaxed mb-3">${product.desc}</p>
+          <div class="flex items-center justify-between">
+            <span class="text-base font-extrabold text-terracotta-600">${product.price} ₺</span>
+            <button type="button" onclick="addToCart(${product.id})" class="bg-forest-900 hover:bg-forest-800 active:scale-95 text-white text-xs font-bold px-4 py-2 rounded-xl transition">
+              + أضف للسلة
+            </button>
+          </div>
+        </div>
+      </div>
+    `).join('');
+  }
+
+  function filterStore(category) {
+    document.querySelectorAll('.store-filter-btn').forEach(btn => {
+      btn.classList.remove('bg-forest-900', 'text-white');
+      btn.classList.add('bg-white', 'text-forest-900', 'border', 'border-sand-200');
+    });
+
+    const activeFilter = document.getElementById('filter-' + category);
+    if (activeFilter) {
+      activeFilter.classList.remove('bg-white', 'text-forest-900', 'border', 'border-sand-200');
+      activeFilter.classList.add('bg-forest-900', 'text-white');
+    }
+
+    renderStoreProducts(category);
+  }
+
+  function addToCart(productId) {
+    const product = storeProducts.find(p => p.id === productId);
+    if (!product) return;
+
+    const existing = cart.find(item => item.id === productId);
+    if (existing) {
+      existing.qty += 1;
+    } else {
+      cart.push({ ...product, qty: 1 });
+    }
+    updateCartUI();
+  }
+
+  function changeCartQty(productId, delta) {
+    const item = cart.find(i => i.id === productId);
+    if (!item) return;
+
+    item.qty += delta;
+    if (item.qty <= 0) {
+      cart = cart.filter(i => i.id !== productId);
+    }
+    updateCartUI();
+  }
+
+  function updateCartUI() {
+    const totalCount = cart.reduce((sum, item) => sum + item.qty, 0);
+    const totalPrice = cart.reduce((sum, item) => sum + (item.price * item.qty), 0);
+
+    document.getElementById('cart-badge').textContent = totalCount;
+    document.getElementById('cart-total-price').textContent = `${totalPrice} ₺`;
+
+    const listEl = document.getElementById('cart-items-list');
+    if (cart.length === 0) {
+      listEl.innerHTML = `<p class="text-center text-sm text-gray-400 py-8 font-bold">السلة فارغة حالياً</p>`;
+      return;
+    }
+
+    listEl.innerHTML = cart.map(item => `
+      <div class="flex items-center justify-between bg-sand-50 p-3 rounded-2xl border border-sand-200">
+        <div class="flex-1 pl-2">
+          <h4 class="text-xs font-extrabold text-forest-900">${item.name}</h4>
+          <p class="text-xs font-bold text-terracotta-600 mt-0.5">${item.price * item.qty} ₺</p>
+        </div>
+        <div class="flex items-center gap-2">
+          <button type="button" onclick="changeCartQty(${item.id}, -1)" class="w-7 h-7 rounded-xl bg-white border border-sand-200 font-extrabold text-forest-900">-</button>
+          <span class="text-xs font-extrabold w-5 text-center">${item.qty}</span>
+          <button type="button" onclick="changeCartQty(${item.id}, 1)" class="w-7 h-7 rounded-xl bg-forest-900 text-white font-extrabold">+</button>
+        </div>
+      </div>
+    `).join('');
+  }
+
+  function openCartModal() {
+    updateCartUI();
+    document.getElementById('cart-modal').classList.remove('hidden');
+  }
+
+  function closeCartModal() {
+    document.getElementById('cart-modal').classList.add('hidden');
+  }
+
+  function checkoutWhatsApp() {
+    if (cart.length === 0) {
+      alert('يرجى إضافة منتج واحد على الأقل إلى السلة.');
+      return;
+    }
+
+    const totalPrice = cart.reduce((sum, item) => sum + (item.price * item.qty), 0);
+    let message = 'مرحباً متجر بيت نبات 🌿، أود طلب المنتجات التالية:\n\n';
+    cart.forEach(item => {
+      message += `• ${item.name} (العدد: ${item.qty}) = ${item.price * item.qty} ₺\n`;
+    });
+    message += `\nالإجمالي: ${totalPrice} ₺`;
+
+    // ضع رقم واتساب المتجر بصيغة دولية بدون + مكان الأصفار أدناه
+    const phoneNumber = '905000000000';
+    const url = `https://wa.me/${phoneNumber}?text=${encodeURIComponent(message)}`;
+    window.open(url, '_blank');
+  }
+
+  // تشغيل المتجر عند تحميل الصفحة
+  document.addEventListener('DOMContentLoaded', () => {
+    renderStoreProducts('all');
+    updateCartUI();
+  });
+</script>
+
+</body>
+</html>
