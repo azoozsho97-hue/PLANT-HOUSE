@@ -1158,5 +1158,365 @@
 })();
 </script>
 
+
+<script>
+(function () {
+  if (window.__plantHouseFixApplied) return;
+  window.__plantHouseFixApplied = true;
+
+  var DEFAULT_PRODS = [
+    { id: 1, category: 'soil', categoryName: 'التربة والخلطات', name: 'خلطة بيت نبات الاستوائية الخاصة (5 لتر)', desc: 'بيتموس ألماني + بيرلايت + لحاء الصنوبر + ألياف جوز الهند لتهوية مثالية ومنع تعفن الجذور.', price: 185, icon: '🪴', available: true },
+    { id: 2, category: 'soil', categoryName: 'التربة والخلطات', name: 'تربة الصباريات والعصاريات سريعة التصريف (3 لتر)', desc: 'مزيج رملي بركاني مع أحجار الليكا والبيرلايت لمنع احتباس الماء حول الجذور.', price: 145, icon: '🏜️', available: true },
+    { id: 3, category: 'fertilizer', categoryName: 'الأسمدة والمغذيات', name: 'سماد NPK 20-20-20 متوازن + عناصر صغرى (250 غرام)', desc: 'لتنشيط النمو الخضري وتقوية الأوراق والجذور لجميع النباتات الداخلية.', price: 120, icon: '🧪', available: true },
+    { id: 4, category: 'fertilizer', categoryName: 'الأسمدة والمغذيات', name: 'شيلات الحديد المخلب لعلاج اصفرار الأوراق (100 غرام)', desc: 'يعيد اللون الأخضر الداكن للأوراق الشاحبة ويعالج نقص الحديد بسرعة.', price: 95, icon: '🌿', available: true },
+    { id: 5, category: 'pesticide', categoryName: 'المبيدات والوقاية', name: 'زيت النيم العضوي المركز للنباتات المنزلية (250 مل)', desc: 'مكافحة طبيعية وآمنة داخل المنزل ضد البق الدقيقي، المن، والعنكبوت الأحمر.', price: 160, icon: '🛡️', available: true },
+    { id: 6, category: 'pesticide', categoryName: 'المبيدات والوقاية', name: 'مبيد حشري جهازي متخصص للبق الدقيقي والتربس (100 مل)', desc: 'يقضي على الإصابات العنيدة في الصباريات والنباتات الاستوائية من أول رشتين.', price: 175, icon: '🧴', available: true }
+  ];
+
+  function getProds() {
+    try {
+      var raw = localStorage.getItem('ph_store_products_v1');
+      if (raw) {
+        var parsed = JSON.parse(raw);
+        if (Array.isArray(parsed) && parsed.length > 0) return parsed;
+      }
+    } catch (e) {}
+    return DEFAULT_PRODS.slice();
+  }
+
+  function saveProds(list) {
+    try {
+      localStorage.setItem('ph_store_products_v1', JSON.stringify(list));
+    } catch (e) {}
+  }
+
+  function getPin() {
+    try {
+      var raw = localStorage.getItem('ph_admin_config_v1');
+      if (raw) {
+        var cfg = JSON.parse(raw);
+        if (cfg && cfg.adminPin) return String(cfg.adminPin);
+      }
+    } catch (e) {}
+    return '1994';
+  }
+
+  function setPin(newPin) {
+    try {
+      var raw = localStorage.getItem('ph_admin_config_v1');
+      var cfg = raw ? JSON.parse(raw) : {};
+      cfg.adminPin = String(newPin || '1994');
+      localStorage.setItem('ph_admin_config_v1', JSON.stringify(cfg));
+    } catch (e) {}
+  }
+
+  function esc(str) {
+    return String(str || '')
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;');
+  }
+
+  function showTabDirect(tabName) {
+    var pages = document.querySelectorAll('.tab-page');
+    for (var i = 0; i < pages.length; i++) {
+      pages[i].classList.remove('active');
+      pages[i].style.display = 'none';
+    }
+    var target = document.getElementById('page-' + tabName);
+    if (target) {
+      target.classList.add('active');
+      target.style.display = 'block';
+    }
+
+    var btns = document.querySelectorAll('.nav-btn');
+    for (var j = 0; j < btns.length; j++) {
+      btns[j].classList.remove('active', 'bg-forest-100', 'bg-terracotta-100', 'text-forest-900', 'text-terracotta-600');
+      btns[j].classList.add('text-gray-500');
+    }
+    var activeBtn = document.getElementById('nav-' + tabName);
+    if (activeBtn) {
+      activeBtn.classList.remove('text-gray-500');
+      activeBtn.classList.add('active');
+      if (tabName === 'succulents') {
+        activeBtn.classList.add('bg-terracotta-100', 'text-terracotta-600');
+      } else {
+        activeBtn.classList.add('bg-forest-100', 'text-forest-900');
+      }
+    }
+
+    if (tabName === 'store') {
+      renderUserStore('all');
+    }
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  function renderUserStore(category) {
+    var grid = document.getElementById('store-products-grid');
+    if (!grid) return;
+    var cat = category || 'all';
+    var list = getProds();
+    var filtered = cat === 'all' ? list : list.filter(function (p) { return p.category === cat; });
+
+    grid.innerHTML = filtered.map(function (product) {
+      var isAvail = product.available !== false;
+      return (
+        '<div class="bg-white p-4 rounded-3xl border border-sand-200 shadow-sm flex items-start gap-3.5 ' + (!isAvail ? 'opacity-70' : '') + '">' +
+          '<div class="w-14 h-14 rounded-2xl bg-forest-50 border border-forest-100 flex items-center justify-center text-3xl shrink-0">' + esc(product.icon || '🌿') + '</div>' +
+          '<div class="flex-1">' +
+            '<div class="flex items-center justify-between gap-1 mb-1">' +
+              '<span class="inline-block text-[10px] font-bold text-forest-700 bg-forest-50 px-2.5 py-0.5 rounded-full">' + esc(product.categoryName) + '</span>' +
+              (!isAvail ? '<span class="inline-block text-[10px] font-extrabold text-red-700 bg-red-100 px-2.5 py-0.5 rounded-full">نفدت الكمية</span>' : '') +
+            '</div>' +
+            '<h3 class="text-sm font-extrabold text-forest-900 leading-snug mb-1">' + esc(product.name) + '</h3>' +
+            '<p class="text-[11px] text-gray-500 leading-relaxed mb-3">' + esc(product.desc) + '</p>' +
+            '<div class="flex items-center justify-between">' +
+              '<span class="text-base font-extrabold text-terracotta-600">' + Number(product.price || 0) + ' ₺</span>' +
+              (isAvail
+                ? '<button type="button" data-ph-add="' + product.id + '" class="ph-user-add bg-forest-900 hover:bg-forest-800 text-white text-xs font-bold px-4 py-2 rounded-xl transition">+ أضف للسلة</button>'
+                : '<button type="button" disabled class="bg-gray-200 text-gray-500 text-xs font-bold px-4 py-2 rounded-xl cursor-not-allowed">غير متوفر حالياً</button>') +
+            '</div>' +
+          '</div>' +
+        '</div>'
+      );
+    }).join('');
+  }
+
+  function renderAdminList() {
+    var container = document.getElementById('admin-products-list');
+    if (!container) return;
+    var list = getProds();
+
+    container.innerHTML = list.map(function (p, idx) {
+      var isAvail = p.available !== false;
+      return (
+        '<div class="bg-white p-3 rounded-2xl border border-sand-200 space-y-2">' +
+          '<div class="flex items-start justify-between gap-2">' +
+            '<div class="flex-1">' +
+              '<input type="text" data-ph-idx="' + idx + '" data-ph-field="name" value="' + esc(p.name) + '" class="ph-adm-edit w-full text-xs font-extrabold text-forest-900 border-b border-sand-200 pb-1 focus:outline-none" />' +
+              '<span class="text-[10px] text-gray-400 font-bold">' + esc(p.categoryName) + '</span>' +
+            '</div>' +
+            '<button type="button" data-ph-del="' + idx + '" class="ph-adm-del text-xs text-red-500 font-bold px-2 py-1 rounded-lg bg-red-50">حذف</button>' +
+          '</div>' +
+          '<div class="flex items-center justify-between gap-2 pt-1">' +
+            '<div class="flex items-center gap-1.5">' +
+              '<span class="text-[11px] font-bold text-gray-600">السعر (₺):</span>' +
+              '<input type="number" data-ph-idx="' + idx + '" data-ph-field="price" value="' + Number(p.price || 0) + '" class="ph-adm-edit w-20 px-2 py-1 rounded-xl border border-sand-200 text-xs font-extrabold text-terracotta-600 text-center" />' +
+            '</div>' +
+            '<button type="button" data-ph-avail="' + idx + '" class="ph-adm-avail px-3 py-1.5 rounded-xl text-[11px] font-extrabold transition ' + (isAvail ? 'bg-forest-100 text-forest-900' : 'bg-red-100 text-red-700') + '">' +
+              (isAvail ? '✅ متوفر' : '❌ غير متوفر') +
+            '</button>' +
+          '</div>' +
+        '</div>'
+      );
+    }).join('');
+  }
+
+  function openPinDirect() {
+    var pinModal = document.getElementById('admin-pin-modal');
+    var pinInput = document.getElementById('admin-pin-input');
+    var pinErr = document.getElementById('admin-pin-error');
+    if (pinInput) pinInput.value = '';
+    if (pinErr) pinErr.classList.add('hidden');
+    if (pinModal) pinModal.classList.remove('hidden');
+  }
+
+  function openAdminDirect() {
+    var pinModal = document.getElementById('admin-pin-modal');
+    var roomModal = document.getElementById('admin-room-modal');
+    var pinInp = document.getElementById('admin-newpin-input');
+    if (pinModal) pinModal.classList.add('hidden');
+    if (pinInp) pinInp.value = getPin();
+    renderAdminList();
+    if (roomModal) roomModal.classList.remove('hidden');
+  }
+
+  var taps = 0;
+  var tapTimer = null;
+
+  document.addEventListener('click', function (e) {
+    var target = e.target;
+
+    var navBtn = target.closest ? target.closest('.nav-btn') : null;
+    if (navBtn) {
+      e.preventDefault();
+      e.stopImmediatePropagation();
+      var tab = navBtn.getAttribute('data-tab') || (navBtn.id || '').replace('nav-', '');
+      if (tab) showTabDirect(tab);
+      return;
+    }
+
+    var filterBtn = target.closest ? target.closest('.store-filter-btn') : null;
+    if (filterBtn) {
+      e.preventDefault();
+      e.stopImmediatePropagation();
+      var cat = filterBtn.getAttribute('data-filter') || (filterBtn.id || '').replace('filter-', '') || 'all';
+      var allF = document.querySelectorAll('.store-filter-btn');
+      for (var i = 0; i < allF.length; i++) {
+        allF[i].classList.remove('bg-forest-900', 'text-white');
+        allF[i].classList.add('bg-white', 'text-forest-900', 'border', 'border-sand-200');
+      }
+      filterBtn.classList.remove('bg-white', 'text-forest-900', 'border', 'border-sand-200');
+      filterBtn.classList.add('bg-forest-900', 'text-white');
+      renderUserStore(cat);
+      return;
+    }
+
+    var logoEl = target.closest ? target.closest('#brand-logo-trigger') : null;
+    if (logoEl) {
+      taps += 1;
+      clearTimeout(tapTimer);
+      if (taps >= 5) {
+        taps = 0;
+        openPinDirect();
+      } else {
+        tapTimer = setTimeout(function () { taps = 0; }, 2200);
+      }
+      return;
+    }
+
+    if (target.id === 'verify-pin-btn') {
+      e.preventDefault();
+      e.stopImmediatePropagation();
+      var entered = (document.getElementById('admin-pin-input') || {}).value || '';
+      if (entered.trim() === getPin()) {
+        openAdminDirect();
+      } else {
+        var err = document.getElementById('admin-pin-error');
+        if (err) err.classList.remove('hidden');
+      }
+      return;
+    }
+
+    if (target.id === 'close-pin-btn') {
+      var pm = document.getElementById('admin-pin-modal');
+      if (pm) pm.classList.add('hidden');
+      return;
+    }
+
+    if (target.id === 'close-admin-btn') {
+      var rm = document.getElementById('admin-room-modal');
+      if (rm) rm.classList.add('hidden');
+      return;
+    }
+
+    if (target.id === 'admin-add-prod-btn') {
+      e.preventDefault();
+      e.stopImmediatePropagation();
+      var nameEl = document.getElementById('new-prod-name');
+      var catEl = document.getElementById('new-prod-category');
+      var priceEl = document.getElementById('new-prod-price');
+      var descEl = document.getElementById('new-prod-desc');
+      var pName = (nameEl && nameEl.value || '').trim();
+      var pPrice = Number(priceEl && priceEl.value || 0);
+      if (!pName || !pPrice || pPrice <= 0) {
+        alert('يرجى إدخال اسم المنتج والسعر بالليرة التركية.');
+        return;
+      }
+      var pCat = (catEl && catEl.value) || 'soil';
+      var pDesc = (descEl && descEl.value || '').trim();
+      var catMap = {
+        soil: { label: 'التربة والخلطات', icon: '🪴' },
+        fertilizer: { label: 'الأسمدة والمغذيات', icon: '🧪' },
+        pesticide: { label: 'المبيدات والوقاية', icon: '🛡️' }
+      };
+      var info = catMap[pCat] || catMap.soil;
+      var cur = getProds();
+      cur.push({
+        id: Date.now(),
+        category: pCat,
+        categoryName: info.label,
+        name: pName,
+        desc: pDesc || 'منتج أصلي من متجر بيت نبات للعناية بالنباتات المنزلية.',
+        price: pPrice,
+        icon: info.icon,
+        available: true
+      });
+      saveProds(cur);
+      if (nameEl) nameEl.value = '';
+      if (priceEl) priceEl.value = '';
+      if (descEl) descEl.value = '';
+      renderAdminList();
+      renderUserStore('all');
+      return;
+    }
+
+    var delBtn = target.closest ? target.closest('.ph-adm-del') : null;
+    if (delBtn) {
+      e.preventDefault();
+      e.stopImmediatePropagation();
+      var dIdx = Number(delBtn.getAttribute('data-ph-del'));
+      var curD = getProds();
+      curD.splice(dIdx, 1);
+      saveProds(curD);
+      renderAdminList();
+      renderUserStore('all');
+      return;
+    }
+
+    var availBtn = target.closest ? target.closest('.ph-adm-avail') : null;
+    if (availBtn) {
+      e.preventDefault();
+      e.stopImmediatePropagation();
+      var aIdx = Number(availBtn.getAttribute('data-ph-avail'));
+      var curA = getProds();
+      if (curA[aIdx]) {
+        curA[aIdx].available = curA[aIdx].available === false ? true : false;
+        saveProds(curA);
+        renderAdminList();
+        renderUserStore('all');
+      }
+      return;
+    }
+
+    if (target.id === 'save-admin-btn') {
+      e.preventDefault();
+      e.stopImmediatePropagation();
+      var newPinInp = document.getElementById('admin-newpin-input');
+      if (newPinInp && newPinInp.value.trim()) {
+        setPin(newPinInp.value.trim());
+      }
+      var curS = getProds();
+      var edits = document.querySelectorAll('.ph-adm-edit');
+      for (var k = 0; k < edits.length; k++) {
+        var eIdx = Number(edits[k].getAttribute('data-ph-idx'));
+        var eField = edits[k].getAttribute('data-ph-field');
+        if (curS[eIdx] && eField) {
+          curS[eIdx][eField] = eField === 'price' ? Number(edits[k].value) : edits[k].value;
+        }
+      }
+      saveProds(curS);
+      renderUserStore('all');
+      var rmClose = document.getElementById('admin-room-modal');
+      if (rmClose) rmClose.classList.add('hidden');
+      alert('✅ تم حفظ التعديلات وتحديث المتجر بنجاح!');
+      return;
+    }
+  }, true);
+
+  document.addEventListener('change', function (e) {
+    var inp = e.target;
+    if (inp && inp.classList && inp.classList.contains('ph-adm-edit')) {
+      var idx = Number(inp.getAttribute('data-ph-idx'));
+      var field = inp.getAttribute('data-ph-field');
+      var list = getProds();
+      if (list[idx] && field) {
+        list[idx][field] = field === 'price' ? Number(inp.value) : inp.value;
+        saveProds(list);
+      }
+    }
+  }, true);
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', function () {
+      renderUserStore('all');
+    });
+  } else {
+    renderUserStore('all');
+  }
+})();
+</script>
+
 </body>
 </html>
